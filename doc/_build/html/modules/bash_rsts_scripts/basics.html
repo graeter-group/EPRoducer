@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Script of EPRoducer basics &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=32ed3f93" />
 
   
@@ -16,8 +16,9 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -105,7 +106,7 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 
 print_help<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span>
 <span class="s2">This script contains basics tools for other bash scripts. With the code in</span>
 <span class="s2">here, you can use the next functions</span>
 
@@ -120,21 +121,21 @@ print_help<span class="o">()</span><span class="w"> </span><span class="o">{</sp
 <span class="s2">- warning &lt;text&gt;: besides of the label, it adds the keyword WARNING in to the</span>
 <span class="s2">  begining of &lt;text&gt; and print the adjusted text.</span>
 <span class="s2">- finish &lt;text&gt;: besides of the label, it use verbose to print &lt;text&gt; of the</span>
-<span class="s2">  word &quot;</span>finish<span class="s2">&quot; if &lt;text&gt; is not given. It also stops the script with &#39;exit 0&#39;</span>
+<span class="s2">  word "</span>finish<span class="s2">" if &lt;text&gt; is not given. It also stops the script with 'exit 0'</span>
 <span class="s2">- fail &lt;text&gt;: besides of the label, it adds the keyword VERBOSE in to the</span>
 <span class="s2">  begining of &lt;text&gt; and print the adjusted text. It also print the message</span>
-<span class="s2">  in the std_error and stops the script with &#39;exit 1&#39;</span>
+<span class="s2">  in the std_error and stops the script with 'exit 1'</span>
 <span class="s2">- load_modules: loads the modules I need in my codes when running in a cluster.</span>
-<span class="s2">&quot;</span>
+<span class="s2">"</span>
 
 <span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 <span class="o">}</span>
 
-<span class="k">while</span><span class="w"> </span><span class="nb">getopts</span><span class="w"> </span><span class="s1">&#39;h&#39;</span><span class="w"> </span>flag<span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="nb">getopts</span><span class="w"> </span><span class="s1">'h'</span><span class="w"> </span>flag<span class="p">;</span>
 <span class="k">do</span>
-<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">flag</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">in</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">flag</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="k">in</span>
 <span class="w">    </span>h<span class="o">)</span><span class="w"> </span>print_help<span class="w"> </span><span class="p">;;</span>
-<span class="w">    </span>*<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;for usage check: eproducer &lt;function&gt; -h&quot;</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">    </span>*<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"for usage check: eproducer &lt;function&gt; -h"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">  </span><span class="k">esac</span>
 <span class="k">done</span>
 
@@ -142,54 +143,54 @@ print_help<span class="o">()</span><span class="w"> </span><span class="o">{</sp
 <span class="c1"># Definition functions and variables that are used along the whole package.</span>
 
 <span class="c1"># ------ variables ------------------------------------------------------------</span>
-<span class="nv">array_bfnames</span><span class="o">=(</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$1</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">array_bfnames</span><span class="p">[@]</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">)</span>
+<span class="nv">array_bfnames</span><span class="o">=(</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">array_bfnames</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">)</span>
 <span class="nv">basic_functions_name</span><span class="o">=</span><span class="si">${</span><span class="nv">array_bfnames</span><span class="p">[0]</span><span class="si">}</span>
 
 <span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="si">${#</span><span class="nv">2</span><span class="si">}</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span>
 <span class="k">then</span>
-<span class="w">  </span><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;BASICVERBOSE_</span><span class="si">${</span><span class="nv">basic_functions_name</span><span class="p">[0]</span><span class="si">}</span><span class="s2">=false&quot;</span>
+<span class="w">  </span><span class="nb">eval</span><span class="w"> </span><span class="s2">"BASICVERBOSE_</span><span class="si">${</span><span class="nv">basic_functions_name</span><span class="p">[0]</span><span class="si">}</span><span class="s2">=false"</span>
 <span class="k">else</span>
-<span class="w">  </span><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;BASICVERBOSE_</span><span class="si">${</span><span class="nv">basic_functions_name</span><span class="p">[0]</span><span class="si">}</span><span class="s2">=true&quot;</span>
+<span class="w">  </span><span class="nb">eval</span><span class="w"> </span><span class="s2">"BASICVERBOSE_</span><span class="si">${</span><span class="nv">basic_functions_name</span><span class="p">[0]</span><span class="si">}</span><span class="s2">=true"</span>
 <span class="k">fi</span>
 
 <span class="c1"># ------ functions ------------------------------------------------------------</span>
 <span class="c1"># Function that adjustes the text to 80 characters</span>
 adjust<span class="w"> </span><span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="nv">text</span><span class="o">=</span><span class="s2">&quot;++++++++ </span><span class="si">${</span><span class="nv">basic_functions_name</span><span class="p">[0]</span><span class="si">}</span><span class="s2">: </span><span class="nv">$*</span><span class="s2">&quot;</span>
+<span class="w">  </span><span class="nv">text</span><span class="o">=</span><span class="s2">"++++++++ </span><span class="si">${</span><span class="nv">basic_functions_name</span><span class="p">[0]</span><span class="si">}</span><span class="s2">: </span><span class="nv">$*</span><span class="s2">"</span>
 <span class="w">  </span><span class="nv">addchar</span><span class="o">=</span><span class="k">$((</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="si">${#</span><span class="nv">text</span><span class="si">}</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="k">))</span>
-<span class="w">  </span><span class="nv">text</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$text</span><span class="s2"> </span><span class="k">$(</span><span class="w"> </span>perl<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;say &#39;+&#39; x </span><span class="nv">$addchar</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span>
+<span class="w">  </span><span class="nv">text</span><span class="o">=</span><span class="s2">"</span><span class="nv">$text</span><span class="s2"> </span><span class="k">$(</span><span class="w"> </span>perl<span class="w"> </span>-E<span class="w"> </span><span class="s2">"say '+' x </span><span class="nv">$addchar</span><span class="s2">"</span><span class="w"> </span><span class="k">)</span><span class="s2">"</span>
 <span class="w">  </span><span class="nv">nlines</span><span class="o">=</span><span class="k">$((</span><span class="w"> </span><span class="si">${#</span><span class="nv">text</span><span class="si">}</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="k">))</span>
 <span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="w"> </span><span class="nv">w</span><span class="o">=</span><span class="m">0</span><span class="p">;</span><span class="w"> </span>w&lt;<span class="o">=</span>nlines-1<span class="p">;</span><span class="w"> </span>w++<span class="w"> </span><span class="o">))</span>
 <span class="w">  </span><span class="k">do</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">text</span><span class="p">:</span><span class="k">$((</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">79</span><span class="w"> </span><span class="k">))</span><span class="p">:</span><span class="nv">79</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">text</span><span class="p">:</span><span class="k">$((</span><span class="w"> </span><span class="nv">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">79</span><span class="w"> </span><span class="k">))</span><span class="p">:</span><span class="nv">79</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">  </span><span class="k">done</span>
 <span class="o">}</span>
 
 <span class="c1"># prints some text adjusted to 80 characters per line, filling empty spaces</span>
 <span class="c1"># with +</span>
 verbose<span class="w"> </span><span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;echo \$BASICVERBOSE_</span><span class="si">${</span><span class="nv">basic_functions_name</span><span class="p">[0]</span><span class="si">}</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="w"> </span><span class="o">]]</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nb">eval</span><span class="w"> </span><span class="s2">"echo \$BASICVERBOSE_</span><span class="si">${</span><span class="nv">basic_functions_name</span><span class="p">[0]</span><span class="si">}</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"true"</span><span class="w"> </span><span class="o">]]</span>
 <span class="w">  </span><span class="k">then</span>
 <span class="w">    </span><span class="c1"># shellcheck disable=SC2068</span>
-<span class="w">    </span>adjust<span class="w"> </span><span class="s2">&quot;VERBOSE&quot;</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span>
+<span class="w">    </span>adjust<span class="w"> </span><span class="s2">"VERBOSE"</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">"</span>
 <span class="w">  </span><span class="k">fi</span>
 <span class="o">}</span>
 
 warning<span class="w"> </span><span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">  </span><span class="c1"># shellcheck disable=SC2068</span>
-<span class="w">  </span>adjust<span class="w"> </span><span class="s2">&quot;WARNING&quot;</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">  </span>adjust<span class="w"> </span><span class="s2">"WARNING"</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
 <span class="o">}</span>
 
 finish<span class="w"> </span><span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$#</span><span class="s2">&quot;</span><span class="w"> </span>-ne<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$#</span><span class="s2">"</span><span class="w"> </span>-ne<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span>
 <span class="w">  </span><span class="k">then</span>
 <span class="w">    </span><span class="c1"># shellcheck disable=SC2068</span>
-<span class="w">    </span>verbose<span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span>
+<span class="w">    </span>verbose<span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">"</span>
 <span class="w">  </span><span class="k">else</span>
-<span class="w">    </span>verbose<span class="w"> </span>finish<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span>
+<span class="w">    </span>verbose<span class="w"> </span>finish<span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">"</span>
 <span class="w">  </span><span class="k">fi</span>
 <span class="w">  </span><span class="nb">echo</span>
-<span class="w">  </span><span class="nv">array_bfnames</span><span class="o">=(</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">array_bfnames</span><span class="p">[@]:</span><span class="nv">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">)</span>
+<span class="w">  </span><span class="nv">array_bfnames</span><span class="o">=(</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">array_bfnames</span><span class="p">[@]:</span><span class="nv">1</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">)</span>
 <span class="w">  </span><span class="nv">basic_functions_name</span><span class="o">=</span><span class="si">${</span><span class="nv">array_bfnames</span><span class="p">[0]</span><span class="si">}</span>
 <span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 <span class="o">}</span>
@@ -197,9 +198,9 @@ finish<span class="w"> </span><span class="o">()</span><span class="w"> </span><
 <span class="c1"># Function that returns the error message and stops the run if something fails.</span>
 fail<span class="w"> </span><span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <span class="w">  </span><span class="c1"># shellcheck disable=SC2068</span>
-<span class="w">  </span>adjust<span class="w"> </span><span class="s2">&quot;ERROR&quot;</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span>
+<span class="w">  </span>adjust<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">"</span>
 <span class="w">  </span><span class="c1"># shellcheck disable=SC2068</span>
-<span class="w">  </span>adjust<span class="w"> </span><span class="s2">&quot;ERROR&quot;</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
+<span class="w">  </span>adjust<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span><span class="nv">$@</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span>date<span class="w"> </span><span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span>
 <span class="w">  </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
 <span class="o">}</span>
 
@@ -209,7 +210,7 @@ load_modules<span class="o">()</span><span class="w"> </span><span class="o">{</
 <span class="w">  </span><span class="nb">source</span><span class="w"> </span><span class="nv">$HOME</span>/sw/load_modules.sh
 <span class="o">}</span>
 
-verbose<span class="w"> </span><span class="s2">&quot;STARTS&quot;</span>
+verbose<span class="w"> </span><span class="s2">"STARTS"</span>
 </pre></div>
 </div>
 </section>

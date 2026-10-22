@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Script of EPRoducer extract_EPRspec &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=32ed3f93" />
 
   
@@ -16,8 +16,9 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -113,19 +114,19 @@
 
 <span class="c1"># ----- definition of functions -----------------------------------------------</span>
 print_help<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span>
 <span class="s2">Extract the EPR absorption spectrum from an orca output file.</span>
 
 <span class="s2">  -a  &lt;float&gt; modulation amplitude in mT.</span>
-<span class="s2">  -d  &lt;disturb g-tensor=&#39;[ 0 0 0 ]&#39;&gt; disturbance to the g-tensor. It can vary</span>
+<span class="s2">  -d  &lt;disturb g-tensor='[ 0 0 0 ]'&gt; disturbance to the g-tensor. It can vary</span>
 <span class="s2">      because of thermal effects or interactions not considered in the QM</span>
 <span class="s2">      calculations (like solvent).</span>
 <span class="s2">  -e  &lt;file.dat&gt; experimental field vs absorption file.</span>
 <span class="s2">  -f  Use this flag to take into account hyperfine corrections. This uses a lot</span>
 <span class="s2">      of RAM memory. Be sure that you have enough memory or that you filtered</span>
 <span class="s2">      the nuclei to compute hyperfine correction.</span>
-<span class="s2">  -O  &lt;file.out=&#39;epr_info.out&#39;&gt; orca output file with computed EPR quantities. </span>
-<span class="s2">  -o  &lt;output.dat=&#39;spectrum_wo_hyFiCorr.dat&#39;&gt; dat output file where you want to</span>
+<span class="s2">  -O  &lt;file.out='epr_info.out'&gt; orca output file with computed EPR quantities. </span>
+<span class="s2">  -o  &lt;output.dat='spectrum_wo_hyFiCorr.dat'&gt; dat output file where you want to</span>
 <span class="s2">      save the field vs spectrum.</span>
 <span class="s2">  -l  &lt;lwpp=1&gt; linewidth</span>
 <span class="s2">  -m  &lt;float=179.813&gt; experimental value of the microwave frequency. The</span>
@@ -136,30 +137,30 @@ print_help<span class="o">()</span><span class="w"> </span><span class="o">{</sp
 
 <span class="s2">  -v  verbose.</span>
 <span class="s2">  -h  prints this message.</span>
-<span class="s2">&quot;</span>
+<span class="s2">"</span>
 <span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 <span class="o">}</span>
 
 <span class="c1"># ----- set up starts ---------------------------------------------------------</span>
 <span class="c1"># General variables</span>
-<span class="nv">orca_output</span><span class="o">=</span><span class="s2">&quot;epr_info.out&quot;</span>
+<span class="nv">orca_output</span><span class="o">=</span><span class="s2">"epr_info.out"</span>
 <span class="nv">MicroWaveExper</span><span class="o">=</span><span class="m">179</span>.813
 <span class="nv">ndpoints</span><span class="o">=</span><span class="m">401</span>
-<span class="nv">hyperfine</span><span class="o">=</span><span class="s1">&#39;false&#39;</span>
-<span class="nv">output</span><span class="o">=</span><span class="s2">&quot;spectrum_wo_hyFiCorr.dat&quot;</span>
-<span class="nv">experiment</span><span class="o">=</span><span class="s1">&#39;&#39;</span>
+<span class="nv">hyperfine</span><span class="o">=</span><span class="s1">'false'</span>
+<span class="nv">output</span><span class="o">=</span><span class="s2">"spectrum_wo_hyFiCorr.dat"</span>
+<span class="nv">experiment</span><span class="o">=</span><span class="s1">''</span>
 <span class="nv">lwpp</span><span class="o">=</span><span class="m">1</span>
-<span class="nv">disturb</span><span class="o">=</span><span class="s1">&#39;[ 0 0 0 ]&#39;</span>
-<span class="nv">verbose</span><span class="o">=</span><span class="s1">&#39;false&#39;</span>
+<span class="nv">disturb</span><span class="o">=</span><span class="s1">'[ 0 0 0 ]'</span>
+<span class="nv">verbose</span><span class="o">=</span><span class="s1">'false'</span>
 <span class="nv">type</span><span class="o">=</span><span class="m">0</span>
-<span class="nv">ModAmp</span><span class="o">=</span><span class="s1">&#39;&#39;</span>
-<span class="k">while</span><span class="w"> </span><span class="nb">getopts</span><span class="w"> </span><span class="s1">&#39;a:d:e:fO:o:l:m:n:t:vh&#39;</span><span class="w"> </span>flag<span class="p">;</span>
+<span class="nv">ModAmp</span><span class="o">=</span><span class="s1">''</span>
+<span class="k">while</span><span class="w"> </span><span class="nb">getopts</span><span class="w"> </span><span class="s1">'a:d:e:fO:o:l:m:n:t:vh'</span><span class="w"> </span>flag<span class="p">;</span>
 <span class="k">do</span>
-<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">flag</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">in</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">flag</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="k">in</span>
 <span class="w">    </span>a<span class="o">)</span><span class="w"> </span><span class="nv">ModAmp</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>d<span class="o">)</span><span class="w"> </span><span class="nv">disturb</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>e<span class="o">)</span><span class="w"> </span><span class="nv">experiment</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
-<span class="w">    </span>f<span class="o">)</span><span class="w"> </span><span class="nv">hyperfine</span><span class="o">=</span><span class="s1">&#39;true&#39;</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">    </span>f<span class="o">)</span><span class="w"> </span><span class="nv">hyperfine</span><span class="o">=</span><span class="s1">'true'</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>O<span class="o">)</span><span class="w"> </span><span class="nv">orca_output</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>o<span class="o">)</span><span class="w"> </span><span class="nv">output</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>m<span class="o">)</span><span class="w"> </span><span class="nv">MicroWaveExper</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
@@ -167,39 +168,39 @@ print_help<span class="o">()</span><span class="w"> </span><span class="o">{</sp
 <span class="w">    </span>n<span class="o">)</span><span class="w"> </span><span class="nv">ndpoints</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>t<span class="o">)</span><span class="w"> </span><span class="nv">type</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 
-<span class="w">    </span>v<span class="o">)</span><span class="w"> </span><span class="nv">verbose</span><span class="o">=</span><span class="s1">&#39;true&#39;</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">    </span>v<span class="o">)</span><span class="w"> </span><span class="nv">verbose</span><span class="o">=</span><span class="s1">'true'</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>h<span class="o">)</span><span class="w"> </span>print_help<span class="w"> </span><span class="p">;;</span>
-<span class="w">    </span>*<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;for usage check: eproducer &lt;function&gt; -h&quot;</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">    </span>*<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"for usage check: eproducer &lt;function&gt; -h"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">  </span><span class="k">esac</span>
 <span class="k">done</span>
 
-<span class="nb">source</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>eproducer<span class="w"> </span>basics<span class="w"> </span>-path<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>ExtGVals<span class="w"> </span><span class="nv">$verbose</span>
+<span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>eproducer<span class="w"> </span>basics<span class="w"> </span>-path<span class="k">)</span><span class="s2">"</span><span class="w"> </span>ExtGVals<span class="w"> </span><span class="nv">$verbose</span>
 load_modules
 
 <span class="c1"># starting information</span>
-verbose<span class="w"> </span><span class="s2">&quot;JOB information&quot;</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot; * Date:&quot;</span>
+verbose<span class="w"> </span><span class="s2">"JOB information"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">" * Date:"</span>
 date
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot; * Command:&quot;</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$0</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$@</span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">" * Command:"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
 
 <span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="nv">$experiment</span><span class="w"> </span><span class="o">]</span>
 <span class="k">then</span>
-<span class="w">  </span>fail<span class="w"> </span><span class="s2">&quot;you have to give the mat file of the field of the experiment using the</span>
-<span class="s2">    flag -e. Check &#39;eproducer extract_EPRspec -h&#39; for details.&quot;</span>
+<span class="w">  </span>fail<span class="w"> </span><span class="s2">"you have to give the mat file of the field of the experiment using the</span>
+<span class="s2">    flag -e. Check 'eproducer extract_EPRspec -h' for details."</span>
 <span class="k">fi</span>
 
 
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ModAmp</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">]</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$ModAmp</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span>
 <span class="k">then</span>
-<span class="w">  </span><span class="nv">mod_amp_info</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+<span class="w">  </span><span class="nv">mod_amp_info</span><span class="o">=</span><span class="s2">""</span>
 <span class="k">else</span>
-<span class="w">  </span><span class="nv">mod_amp_info</span><span class="o">=</span><span class="s2">&quot;Exp.ModAmp = </span><span class="nv">$ModAmp</span><span class="s2"> ;&quot;</span>
+<span class="w">  </span><span class="nv">mod_amp_info</span><span class="o">=</span><span class="s2">"Exp.ModAmp = </span><span class="nv">$ModAmp</span><span class="s2"> ;"</span>
 <span class="k">fi</span>
 <span class="c1"># ---- BODY --------------- ----------------------------------------------------</span>
 cat<span class="w"> </span><span class="s">&lt;&lt; EOF &gt; ${output%.dat}.m</span>
 <span class="s">clear, clf, clc</span>
-<span class="s">data = readmatrix(&#39;${experiment}&#39;);</span>
+<span class="s">data = readmatrix('${experiment}');</span>
 <span class="s">field = data(:,1)</span>
 <span class="s">% ==== Experiment</span>
 <span class="s">Exp.mwFreq = $MicroWaveExper;</span>
@@ -209,10 +210,10 @@ cat<span class="w"> </span><span class="s">&lt;&lt; EOF &gt; ${output%.dat}.m</s
 <span class="s">$mod_amp_info</span>
 
 <span class="s">% ==== Theory</span>
-<span class="s">Sys = orca2easyspin(&#39;$orca_output&#39;);</span>
-<span class="s">Sys = rmfield(Sys, &#39;Nucs&#39;);</span>
-<span class="s">Sys = rmfield(Sys, &#39;A&#39;);</span>
-<span class="s">Sys = rmfield(Sys, &#39;AFrame&#39;);</span>
+<span class="s">Sys = orca2easyspin('$orca_output');</span>
+<span class="s">Sys = rmfield(Sys, 'Nucs');</span>
+<span class="s">Sys = rmfield(Sys, 'A');</span>
+<span class="s">Sys = rmfield(Sys, 'AFrame');</span>
 <span class="s">Sys.lwpp = $lwpp ;</span>
 
 <span class="s">Sys.g = Sys.g + $disturb ;</span>
@@ -221,26 +222,26 @@ cat<span class="w"> </span><span class="s">&lt;&lt; EOF &gt; ${output%.dat}.m</s
 <span class="s">data = [field(:), spec(:) ];</span>
 
 <span class="s">% ==== create file</span>
-<span class="s">fid = fopen(&#39;$output&#39;, &#39;w&#39;);</span>
-<span class="s">fprintf(fid, [&#39;# Theoretical spectrum\n&#39; ...</span>
-<span class="s">              &#39;# file: $(pwd)/$orca_output\n&#39; ...</span>
-<span class="s">              &#39;# mwFreq=$MicroWaveExper\n&#39; ...</span>
-<span class="s">              &#39;# lwpp=$lwpp\n&#39; ...</span>
-<span class="s">              &#39;# Field [mT] Intensity [A.U]\n&#39;]); % write header</span>
+<span class="s">fid = fopen('$output', 'w');</span>
+<span class="s">fprintf(fid, ['# Theoretical spectrum\n' ...</span>
+<span class="s">              '# file: $(pwd)/$orca_output\n' ...</span>
+<span class="s">              '# mwFreq=$MicroWaveExper\n' ...</span>
+<span class="s">              '# lwpp=$lwpp\n' ...</span>
+<span class="s">              '# Field [mT] Intensity [A.U]\n']); % write header</span>
 <span class="s">fclose(fid);</span>
-<span class="s">writematrix(data, &#39;$output&#39;, &#39;Delimiter&#39;, &#39;tab&#39;, &#39;WriteMode&#39;, &#39;append&#39;);</span>
+<span class="s">writematrix(data, '$output', 'Delimiter', 'tab', 'WriteMode', 'append');</span>
 
 <span class="s">EOF</span>
 
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$hyperfine</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="w"> </span><span class="o">]</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$hyperfine</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"true"</span><span class="w"> </span><span class="o">]</span>
 <span class="k">then</span>
-<span class="w">  </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;/rmfield(/d&quot;</span><span class="w"> </span><span class="si">${</span><span class="nv">output</span><span class="p">%.dat</span><span class="si">}</span>.m
+<span class="w">  </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"/rmfield(/d"</span><span class="w"> </span><span class="si">${</span><span class="nv">output</span><span class="p">%.dat</span><span class="si">}</span>.m
 <span class="k">fi</span>
 
-matlab<span class="w"> </span>-softwareopengl<span class="w"> </span>-batch<span class="w"> </span><span class="s2">&quot;run(&#39;</span><span class="si">${</span><span class="nv">output</span><span class="p">%.dat</span><span class="si">}</span><span class="s2">.m&#39;)&quot;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>fail<span class="w"> </span><span class="s2">&quot;extracting spectrum&quot;</span>
+matlab<span class="w"> </span>-softwareopengl<span class="w"> </span>-batch<span class="w"> </span><span class="s2">"run('</span><span class="si">${</span><span class="nv">output</span><span class="p">%.dat</span><span class="si">}</span><span class="s2">.m')"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>fail<span class="w"> </span><span class="s2">"extracting spectrum"</span>
 
 rm<span class="w"> </span><span class="si">${</span><span class="nv">output</span><span class="p">%.dat</span><span class="si">}</span>.m
-finish<span class="w"> </span><span class="s2">&quot;finished&quot;</span>
+finish<span class="w"> </span><span class="s2">"finished"</span>
 </pre></div>
 </div>
 </section>

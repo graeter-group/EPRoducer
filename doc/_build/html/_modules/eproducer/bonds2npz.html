@@ -5,17 +5,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>eproducer.bonds2npz &mdash; EPRoducer 0.1.0 documentation</title>
+  <title>eproducer.bonds2npz &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=32ed3f93" />
 
   
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -26,12 +28,13 @@
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
 
           
           
-          <a href="../../index.html" class="icon icon-home">
-            EPRoducer
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -53,7 +56,7 @@
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../../index.html">EPRoducer</a>
       </nav>
@@ -74,10 +77,10 @@
            <div itemprop="articleBody">
              
   <h1>Source code for eproducer.bonds2npz</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Utilities for adding bond connectivity and molecular ID information to npz</span>
 <span class="sd">dataset files.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">eproducer.g_valsetup</span><span class="w"> </span><span class="kn">import</span> <span class="n">ext_xyz_from_npz</span><span class="p">,</span> <span class="n">get_connectivity</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -89,7 +92,7 @@
 <div class="viewcode-block" id="addfile2npz">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.bonds2npz.addfile2npz">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">addfile2npz</span><span class="p">(</span><span class="n">npz_file_ref</span><span class="p">,</span> <span class="n">npz_file_add</span><span class="p">,</span> <span class="n">file_name</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Copies one entry of an npz file into another npz file. If the entry</span>
 <span class="sd">    already exists in the second file, it is overwritten.</span>
 
@@ -105,7 +108,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    =======</span>
 <span class="sd">    (dict) data in npz_file_add after adding the entry.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">ref</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">npz_file_ref</span><span class="p">)</span>
     <span class="n">add</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">npz_file_add</span><span class="p">)</span>
     <span class="n">add_data</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">add</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">add</span><span class="o">.</span><span class="n">files</span><span class="p">}</span>
@@ -119,10 +122,10 @@
 <div class="viewcode-block" id="bonds2npz">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.bonds2npz.bonds2npz">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">bonds2npz</span><span class="p">(</span><span class="n">npz_file</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Add bond information to npz files in the entry &#39;bonds&#39;. The connectivity</span>
-<span class="sd">    of the original molecule (&#39;original_atomic_numbers&#39; and &#39;original_xyz&#39;) is</span>
-<span class="sd">    obtained with VMD. Then, for each hydrogen in &#39;original_hydrogen_idxs&#39;, the</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Add bond information to npz files in the entry 'bonds'. The connectivity</span>
+<span class="sd">    of the original molecule ('original_atomic_numbers' and 'original_xyz') is</span>
+<span class="sd">    obtained with VMD. Then, for each hydrogen in 'original_hydrogen_idxs', the</span>
 <span class="sd">    bonds of the molecule without that hydrogen are stored (with the indices</span>
 <span class="sd">    shifted accordingly). The npz files that fail are listed in failed.dat.</span>
 
@@ -136,30 +139,30 @@
 <span class="sd">    =======</span>
 <span class="sd">    (list) [n_hydrogens][n_bonds x 2] bonds of each radical of the last npz</span>
 <span class="sd">    file processed.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">npz_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.npz&#39;</span><span class="p">):</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">npz_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.npz'</span><span class="p">):</span>
         <span class="n">npz_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">npz_file</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="n">npz_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.dat&#39;</span><span class="p">):</span>
+    <span class="k">elif</span> <span class="n">npz_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.dat'</span><span class="p">):</span>
         <span class="n">npz_files</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">npz_file</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">npz_files</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">npz_file</span> <span class="o">+</span> <span class="s1">&#39;/*.npz&#39;</span><span class="p">)</span>
+        <span class="n">npz_files</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">npz_file</span> <span class="o">+</span> <span class="s1">'/*.npz'</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">npz_file</span> <span class="ow">in</span> <span class="n">npz_files</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">npz_file</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">npz_file</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">npz_file</span><span class="p">)</span>
-            <span class="n">molecule</span> <span class="o">=</span> <span class="n">Atoms</span><span class="p">(</span><span class="n">numbers</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;original_atomic_numbers&#39;</span><span class="p">],</span>
-                            <span class="n">positions</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;original_xyz&#39;</span><span class="p">])</span>
+            <span class="n">molecule</span> <span class="o">=</span> <span class="n">Atoms</span><span class="p">(</span><span class="n">numbers</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s1">'original_atomic_numbers'</span><span class="p">],</span>
+                            <span class="n">positions</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s1">'original_xyz'</span><span class="p">])</span>
 
-            <span class="n">con</span> <span class="o">=</span> <span class="n">get_connectivity</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="s1">&#39;vmd&#39;</span><span class="p">)</span>
+            <span class="n">con</span> <span class="o">=</span> <span class="n">get_connectivity</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="s1">'vmd'</span><span class="p">)</span>
 
             <span class="c1"># hydrogen should have only one bond.</span>
-            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">con</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;original_hydrogen_idxs&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]])</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Original hydrogen </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;original_hydrogen_idxs&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> &#39;</span> <span class="o">+</span>\
-                    <span class="sa">f</span><span class="s1">&#39;should have only one bond. Got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">con</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;original_hydrogen_idxs&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]])</span><span class="si">}</span><span class="s1">.&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">con</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s1">'original_hydrogen_idxs'</span><span class="p">][</span><span class="mi">0</span><span class="p">]])</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Original hydrogen </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s2">"original_hydrogen_idxs"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> '</span> <span class="o">+</span>\
+                    <span class="sa">f</span><span class="s1">'should have only one bond. Got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">con</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"original_hydrogen_idxs"</span><span class="p">][</span><span class="mi">0</span><span class="p">]])</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
 
             <span class="n">connectivity</span> <span class="o">=</span> <span class="p">[]</span>
-            <span class="k">for</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;original_hydrogen_idxs&#39;</span><span class="p">]:</span>
+            <span class="k">for</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s1">'original_hydrogen_idxs'</span><span class="p">]:</span>
                 <span class="n">unique</span> <span class="o">=</span> <span class="p">[]</span>
                 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">connections</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">con</span><span class="p">):</span>
                     <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">hi</span><span class="p">:</span>
@@ -180,11 +183,11 @@
                 <span class="n">connectivity</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">unique</span><span class="p">)</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">npz_file</span><span class="p">)</span>
             <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">files</span><span class="p">}</span>
-            <span class="n">data</span><span class="p">[</span><span class="s1">&#39;bonds&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">connectivity</span><span class="p">)</span>
+            <span class="n">data</span><span class="p">[</span><span class="s1">'bonds'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">connectivity</span><span class="p">)</span>
             <span class="n">np</span><span class="o">.</span><span class="n">savez</span><span class="p">(</span><span class="n">npz_file</span><span class="p">,</span> <span class="o">**</span><span class="n">data</span><span class="p">)</span>
         <span class="k">except</span><span class="p">:</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;failed.dat&#39;</span><span class="p">,</span> <span class="s1">&#39;a&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">npz_file</span><span class="si">}</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'failed.dat'</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">npz_file</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">connectivity</span></div>
 
@@ -194,10 +197,10 @@
 <div class="viewcode-block" id="molid2npz">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.bonds2npz.molid2npz">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">molid2npz</span><span class="p">(</span><span class="n">npz_file</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Add molecular ID information to npz files in the entry &#39;molid&#39;. The ID of</span>
-<span class="sd">    the structure i is &#39;&lt;npz path without extension&gt;_&lt;i&gt;&#39;, with i written with</span>
-<span class="sd">    three digits, e.g. &#39;dir/mol_007&#39;.</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Add molecular ID information to npz files in the entry 'molid'. The ID of</span>
+<span class="sd">    the structure i is '&lt;npz path without extension&gt;_&lt;i&gt;', with i written with</span>
+<span class="sd">    three digits, e.g. 'dir/mol_007'.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
@@ -207,17 +210,17 @@
 <span class="sd">    Returns</span>
 <span class="sd">    =======</span>
 <span class="sd">    (None) it modifies the npz files.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">npz_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;.npz&#39;</span><span class="p">):</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">npz_file</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.npz'</span><span class="p">):</span>
         <span class="n">npz_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">npz_file</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">npz_files</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">npz_file</span> <span class="o">+</span> <span class="s1">&#39;/*.npz&#39;</span><span class="p">)</span>
+        <span class="n">npz_files</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">npz_file</span> <span class="o">+</span> <span class="s1">'/*.npz'</span><span class="p">)</span>
         <span class="n">npz_file</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">npz_files</span><span class="p">]</span>
 
     <span class="k">for</span> <span class="n">npz_file</span> <span class="ow">in</span> <span class="n">npz_files</span><span class="p">:</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">npz_file</span><span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">files</span><span class="p">}</span>
-        <span class="n">data</span><span class="p">[</span><span class="s1">&#39;molid&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">npz_file</span><span class="p">[:</span><span class="o">-</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s1">03d</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;xyz&#39;</span><span class="p">]))])</span>
+        <span class="n">data</span><span class="p">[</span><span class="s1">'molid'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">npz_file</span><span class="p">[:</span><span class="o">-</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s1">03d</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'xyz'</span><span class="p">]))])</span>
         <span class="n">np</span><span class="o">.</span><span class="n">savez</span><span class="p">(</span><span class="n">npz_file</span><span class="p">,</span> <span class="o">**</span><span class="n">data</span><span class="p">)</span></div>
 
 </pre></div>

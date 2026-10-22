@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Script of EPRoducer gvals_template &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=32ed3f93" />
 
   
@@ -16,8 +16,9 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -121,12 +122,12 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 
 <span class="s">## $cand</span>
 
-<span class="s">&lt;div style=&quot;display: flex;&quot;&gt;</span>
-<span class="s">  &lt;img src=&quot;$cand/molecule.png&quot; alt=&quot;Image 1&quot; width=&quot;50%&quot;&gt;</span>
+<span class="s">&lt;div style="display: flex;"&gt;</span>
+<span class="s">  &lt;img src="$cand/molecule.png" alt="Image 1" width="50%"&gt;</span>
 <span class="s">&lt;/div&gt;</span>
 
-<span class="s">&lt;div style=&quot;display: flex;&quot;&gt;</span>
-<span class="s">  &lt;img src=&quot;$cand/gvalues.png&quot; alt=&quot;Image 1&quot; width=&quot;50%&quot;&gt;</span>
+<span class="s">&lt;div style="display: flex;"&gt;</span>
+<span class="s">  &lt;img src="$cand/gvalues.png" alt="Image 1" width="50%"&gt;</span>
 <span class="s">&lt;/div&gt;</span>
 
 <span class="s">EOF</span>
@@ -146,35 +147,35 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 
 mkdir<span class="w"> </span>best_fit_images
 <span class="c1"># =============================================================================</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;## Best fit&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"## Best fit"</span>
 <span class="c1"># Search spectrums files</span>
-mapfile<span class="w"> </span>-t<span class="w"> </span>all_fields<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span>find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s1">&#39;spectrum_wo_hyFiCorr.dat&#39;</span><span class="o">)</span>
+mapfile<span class="w"> </span>-t<span class="w"> </span>all_fields<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span>find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s1">'spectrum_wo_hyFiCorr.dat'</span><span class="o">)</span>
 
 
-eproducer<span class="w"> </span>best_fit<span class="w"> </span><span class="s1">&#39;./experiments/&lt;replace: experiment&gt;.dat&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">   </span><span class="s1">&#39;./best_fit_images/&lt;replace: fitting name&gt;.png&#39;</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="si">${</span><span class="nv">all_fields</span><span class="p">[@]</span><span class="si">}</span><span class="w"> </span>&gt;<span class="w"> </span>delete_tmp.txt
+eproducer<span class="w"> </span>best_fit<span class="w"> </span><span class="s1">'./experiments/&lt;replace: experiment&gt;.dat'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="s1">'./best_fit_images/&lt;replace: fitting name&gt;.png'</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="si">${</span><span class="nv">all_fields</span><span class="p">[@]</span><span class="si">}</span><span class="w"> </span>&gt;<span class="w"> </span>delete_tmp.txt
 
 cat<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 
-<span class="s">&lt;div style=&quot;display: flex;&quot;&gt;</span>
-<span class="s">  &lt;img src=&quot;best_fit_images/&lt;replace: fitting name&gt;.png&quot; alt=&quot;Image 1&quot; width=&quot;50%&quot;&gt;</span>
+<span class="s">&lt;div style="display: flex;"&gt;</span>
+<span class="s">  &lt;img src="best_fit_images/&lt;replace: fitting name&gt;.png" alt="Image 1" width="50%"&gt;</span>
 <span class="s">&lt;/div&gt;</span>
 
 <span class="s">EOF</span>
 
-sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s/spectrum_wo_hyFiCorr.dat/vmd_image.md/g&quot;</span><span class="w"> </span>delete_tmp.txt
-mapfile<span class="w"> </span>-t<span class="w"> </span>names<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $1}&#39;</span><span class="w"> </span>delete_tmp.txt<span class="w"> </span><span class="o">)</span>
-mapfile<span class="w"> </span>-t<span class="w"> </span>percentages<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $3}&#39;</span><span class="w"> </span>delete_tmp.txt<span class="w"> </span><span class="o">)</span>
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"s/spectrum_wo_hyFiCorr.dat/vmd_image.md/g"</span><span class="w"> </span>delete_tmp.txt
+mapfile<span class="w"> </span>-t<span class="w"> </span>names<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="w"> </span>delete_tmp.txt<span class="w"> </span><span class="o">)</span>
+mapfile<span class="w"> </span>-t<span class="w"> </span>percentages<span class="w"> </span>&lt;<span class="w"> </span>&lt;<span class="o">(</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $3}'</span><span class="w"> </span>delete_tmp.txt<span class="w"> </span><span class="o">)</span>
 
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;| System | Percentage |&quot;</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;|--------|------------|&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"| System | Percentage |"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"|--------|------------|"</span>
 
 <span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="w"> </span><span class="nv">i</span><span class="o">=</span><span class="m">0</span><span class="p">;</span><span class="w"> </span>i&lt;<span class="si">${#</span><span class="nv">names</span><span class="p">[@]</span><span class="si">}</span><span class="w"> </span><span class="p">;</span><span class="w"> </span>i++<span class="w"> </span><span class="o">))</span><span class="p">;</span>
 <span class="k">do</span>
 <span class="w">  </span><span class="nv">red_name</span><span class="o">=</span><span class="si">${</span><span class="nv">names</span><span class="p">[ </span><span class="nv">$i</span><span class="p"> ]//</span><span class="se">\.\/</span><span class="p">/</span><span class="si">}</span><span class="p">;</span>
 <span class="w">  </span><span class="nv">red_name</span><span class="o">=</span><span class="si">${</span><span class="nv">red_name</span><span class="p">//</span><span class="se">\/</span><span class="nv">vmd_image</span><span class="p">.md/</span><span class="si">}</span>
 <span class="w">  </span><span class="nv">name</span><span class="o">=</span><span class="si">${</span><span class="nv">names</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span><span class="si">}</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;| [ </span><span class="nv">$red_name</span><span class="s2"> ](</span><span class="nv">$name</span><span class="s2">) | </span><span class="si">${</span><span class="nv">percentages</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span><span class="si">}</span><span class="s2"> |&quot;</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"| [ </span><span class="nv">$red_name</span><span class="s2"> ](</span><span class="nv">$name</span><span class="s2">) | </span><span class="si">${</span><span class="nv">percentages</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span><span class="si">}</span><span class="s2"> |"</span>
 <span class="k">done</span>
 
 rm<span class="w"> </span>delete_tmp.txt

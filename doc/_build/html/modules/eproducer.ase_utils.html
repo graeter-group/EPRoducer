@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>eproducer.ase_utils package &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=32ed3f93" />
 
   
@@ -16,8 +16,9 @@
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
@@ -99,7 +100,7 @@
 PCA-based matching, and VMD-based connectivity extraction.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="eproducer.ase_utils.molecules.Alignment">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">eproducer.ase_utils.molecules.</span></span><span class="sig-name descname"><span class="pre">Alignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#Alignment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.Alignment" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">eproducer.ase_utils.molecules.</span></span><span class="sig-name descname"><span class="pre">Alignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#Alignment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.Alignment" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Set of tools to apply the necessary transformations for aligning a the
 three first eigenvectors of PCA with the x, y, z axis, in that order.</p>
@@ -110,7 +111,7 @@ three first eigenvectors of PCA with the x, y, z axis, in that order.</p>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="eproducer.ase_utils.molecules.Alignment.align_with_components">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">align_with_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#Alignment.align_with_components"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.Alignment.align_with_components" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">align_with_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#Alignment.align_with_components"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.Alignment.align_with_components" title="Link to this definition"></a></dt>
 <dd><p>Aligns the coordinates x, y, z axis with the main vectors (in that
 order).</p>
 <dl class="field-list simple">
@@ -125,7 +126,7 @@ order).</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="eproducer.ase_utils.molecules.Alignment.center_geo">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">center_geo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#Alignment.center_geo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.Alignment.center_geo" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">center_geo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#Alignment.center_geo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.Alignment.center_geo" title="Link to this definition"></a></dt>
 <dd><p>Moves the coordinates origin to the geometrical center atoms.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -139,7 +140,7 @@ order).</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="eproducer.ase_utils.molecules.Alignment.pca_vectors">
-<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">pca_vectors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indexes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#Alignment.pca_vectors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.Alignment.pca_vectors" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pca_vectors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indexes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#Alignment.pca_vectors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.Alignment.pca_vectors" title="Link to this definition"></a></dt>
 <dd><p>Find the eigen vectors in the Principal Component Analysis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -159,7 +160,7 @@ convention starting from 0.</p></li>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="eproducer.ase_utils.molecules.MoleculeSetter">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">eproducer.ase_utils.molecules.</span></span><span class="sig-name descname"><span class="pre">MoleculeSetter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#MoleculeSetter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.MoleculeSetter" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">eproducer.ase_utils.molecules.</span></span><span class="sig-name descname"><span class="pre">MoleculeSetter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#MoleculeSetter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.MoleculeSetter" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Tool to edit or extract information from a molecule.</p>
 <dl class="field-list simple">
@@ -384,7 +385,7 @@ and index2.</p></li>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="eproducer.ase_utils.molecules.PCAMatcher">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">eproducer.ase_utils.molecules.</span></span><span class="sig-name descname"><span class="pre">PCAMatcher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_compare</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#PCAMatcher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.PCAMatcher" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">eproducer.ase_utils.molecules.</span></span><span class="sig-name descname"><span class="pre">PCAMatcher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_compare</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/eproducer/ase_utils/molecules.html#PCAMatcher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#eproducer.ase_utils.molecules.PCAMatcher" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Tools to align two molecules with their PCA main vectors.</p>
 <dl class="field-list simple">

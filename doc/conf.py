@@ -33,13 +33,19 @@ extensions = ['sphinx.ext.autodoc',
               'sphinx.ext.viewcode',
               'sphinx.ext.intersphinx',
               'sphinx.ext.mathjax',
-              'sphinx.ext.githubpages']
+              'sphinx.ext.githubpages',
+              'nbsphinx',
+              'IPython.sphinxext.ipython_console_highlighting']
 
 templates_path = ['_templates']
 # the help messages of the scripts are not pages by themselves, they are
 # included in modules/eproducer.rst
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store',
-                    'modules/bash_rsts_doc/*']
+                    'modules/bash_rsts_doc/*', '**.ipynb_checkpoints']
+
+# the notebooks are shown with the outputs stored in them, so building the
+# documentation does not need a jupyter kernel
+nbsphinx_execute = 'never'
 
 autosummary_generate = True
 autodoc_default_options = {

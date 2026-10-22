@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Theoretical EPR spectrum &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=32ed3f93" />
 
   
@@ -16,12 +16,14 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Quantifying the quality of a Fitting" href="../EPRfitter/tutorial_EPRfitter.html" />
     <link rel="prev" title="Tutorials" href="../tutorials.html" /> 
 </head>
 
@@ -64,7 +66,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#fit">Fit</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorials.html#quantifying-the-quality-of-a-fitting">Quantifying the quality of a fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../EPRfitter/tutorial_EPRfitter.html">Quantifying the quality of a Fitting</a></li>
 </ul>
 </li>
 </ul>
@@ -243,8 +245,8 @@ first line with the number of atoms and a second line for comments), the 6th
 and 16th atoms correspond to the 8th and 18th lines, respectively. Then, from
 the folder “CollagenEPR/PYD”, we execute the following commands to remove those
 atoms from the optimized molecule and save the outcome in the proper directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sed<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;1s/.*/21/ ; 8d&quot;</span><span class="w"> </span>opt/model_opt.xyz<span class="w"> </span>&gt;<span class="w"> </span><span class="m">1</span>-OxygenCharged/model.xyz
-sed<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;1s/.*/20/ ; 18d ; 8d&quot;</span><span class="w"> </span>opt/model_opt.xyz<span class="w"> </span>&gt;<span class="w"> </span><span class="m">2</span>-OxygenNeutral/model.xyz
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sed<span class="w"> </span>-E<span class="w"> </span><span class="s2">"1s/.*/21/ ; 8d"</span><span class="w"> </span>opt/model_opt.xyz<span class="w"> </span>&gt;<span class="w"> </span><span class="m">1</span>-OxygenCharged/model.xyz
+sed<span class="w"> </span>-E<span class="w"> </span><span class="s2">"1s/.*/20/ ; 18d ; 8d"</span><span class="w"> </span>opt/model_opt.xyz<span class="w"> </span>&gt;<span class="w"> </span><span class="m">2</span>-OxygenNeutral/model.xyz
 </pre></div>
 </div>
 <p>The resulting molecules should look like the following figure (candidate 1 on
@@ -262,9 +264,9 @@ the left, candidate 2 on the right):</p>
 <p>Once you have the file <code class="code docutils literal notranslate"><span class="pre">&lt;i&gt;-&lt;radical</span> <span class="pre">name&gt;/model.xyz</span></code> of each radical,
 run</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="m">1</span>-OxygenCharged
-<span class="k">$(</span>eproducer<span class="w"> </span>gval_workflow<span class="w"> </span>-path<span class="k">)</span><span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-f<span class="w"> </span><span class="s1">&#39;g1,4d2&#39;</span><span class="w"> </span>-v
+<span class="k">$(</span>eproducer<span class="w"> </span>gval_workflow<span class="w"> </span>-path<span class="k">)</span><span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-f<span class="w"> </span><span class="s1">'g1,4d2'</span><span class="w"> </span>-v
 <span class="nb">cd</span><span class="w"> </span>../2-OxygenNeutral
-<span class="k">$(</span>eproducer<span class="w"> </span>gval_workflow<span class="w"> </span>-path<span class="k">)</span><span class="w"> </span>-c<span class="w"> </span><span class="m">0</span><span class="w"> </span>-f<span class="w"> </span><span class="s1">&#39;g1,4,6d2&#39;</span><span class="w"> </span>-v
+<span class="k">$(</span>eproducer<span class="w"> </span>gval_workflow<span class="w"> </span>-path<span class="k">)</span><span class="w"> </span>-c<span class="w"> </span><span class="m">0</span><span class="w"> </span>-f<span class="w"> </span><span class="s1">'g1,4,6d2'</span><span class="w"> </span>-v
 </pre></div>
 </div>
 <p>The flag -f indicates which atoms should be included in the hyperfine
@@ -345,9 +347,9 @@ delimited by <code class="code docutils literal notranslate"><span class="pre">E
 parts that have <code class="code docutils literal notranslate"><span class="pre">&lt;replace:</span></code>. Then, run it and redirect its output to
 README.md. In this case, we do</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span><span class="k">$(</span>eproducer<span class="w"> </span>gvals_template<span class="w"> </span>-path<span class="k">)</span><span class="w"> </span>./write_readme.sh
-sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s/&lt;replace: name of your candidates&gt;/PYD/g&quot;</span><span class="w"> </span>write_readme.sh
-sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s/&lt;replace: experiment&gt;/field_intensity/g&quot;</span><span class="w"> </span>write_readme.sh
-sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;s/&lt;replace: fitting name&gt;/fit2exper1/g&quot;</span><span class="w"> </span>write_readme.sh
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"s/&lt;replace: name of your candidates&gt;/PYD/g"</span><span class="w"> </span>write_readme.sh
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"s/&lt;replace: experiment&gt;/field_intensity/g"</span><span class="w"> </span>write_readme.sh
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"s/&lt;replace: fitting name&gt;/fit2exper1/g"</span><span class="w"> </span>write_readme.sh
 ./write_readme.sh<span class="w"> </span>&gt;<span class="w"> </span>README.md
 </pre></div>
 </div>
@@ -399,6 +401,7 @@ candidates.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../tutorials.html" class="btn btn-neutral float-left" title="Tutorials" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../EPRfitter/tutorial_EPRfitter.html" class="btn btn-neutral float-right" title="Quantifying the quality of a Fitting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

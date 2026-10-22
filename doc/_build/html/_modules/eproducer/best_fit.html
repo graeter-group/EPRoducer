@@ -5,17 +5,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>eproducer.best_fit &mdash; EPRoducer 0.1.0 documentation</title>
+  <title>eproducer.best_fit &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=32ed3f93" />
 
   
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -26,12 +28,13 @@
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
 
           
           
-          <a href="../../index.html" class="icon icon-home">
-            EPRoducer
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -53,7 +56,7 @@
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../../index.html">EPRoducer</a>
       </nav>
@@ -74,10 +77,10 @@
            <div itemprop="articleBody">
              
   <h1>Source code for eproducer.best_fit</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Spectral fitting of computed EPR spectra against experimental data using</span>
 <span class="sd">non-negative least squares.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">nnls</span>
@@ -90,7 +93,7 @@
 <div class="viewcode-block" id="TheoMatchExpe">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">TheoMatchExpe</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Collects the computed data and tries to fit it to the experiment spectrum</span>
 
 <span class="sd">    Parameters</span>
@@ -110,16 +113,16 @@
 <span class="sd">    The computed spectra are interpolated onto the field values of the</span>
 <span class="sd">    experiment, and the experimental intensities are normalized to a maximum</span>
 <span class="sd">    of 1.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span>
                  <span class="n">files</span><span class="p">,</span>
                  <span class="n">experiment_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Loads and normalizes the experimental spectrum and fits the computed</span>
 <span class="sd">        spectra to it (see TheoMatchExpe.fit_shifting). See the class docstring</span>
 <span class="sd">        for the parameters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shifting_width</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">shift</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fieldrange</span> <span class="o">=</span> <span class="kc">None</span>
@@ -144,7 +147,7 @@
 <div class="viewcode-block" id="TheoMatchExpe.fit_theoretical">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.fit_theoretical">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fit_theoretical</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fieldexp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fieldrange</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Fits the experimental spectrum with a non-negative linear combination of</span>
 <span class="sd">        the computed spectra (non-negative least squares).</span>
 
@@ -167,7 +170,7 @@
 <span class="sd">        [n_files x n_points] interpolated computed spectra, intensfit [n_points]</span>
 <span class="sd">        fitted spectrum, error (residual of the fit) and corr (Pearson</span>
 <span class="sd">        correlation between the fitted spectrum and the experiment).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">files</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span>
         <span class="k">if</span> <span class="n">fieldexp</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -209,7 +212,7 @@
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.fit_shifting">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fit_shifting</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">files</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shifting_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">shift_step</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
                      <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Shifts the experimental field within [-shifting_width, shifting_width]</span>
 <span class="sd">        and keeps the shift whose fit (see TheoMatchExpe.fit_theoretical) has the</span>
 <span class="sd">        smallest residual. The results are stored in the attributes coeffs,</span>
@@ -234,10 +237,10 @@
 <span class="sd">        ======</span>
 <span class="sd">        (tuple) coeffs, intensities, intensfit, error and corr of the best shift.</span>
 <span class="sd">        See TheoMatchExpe.fit_theoretical.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">files</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span>
-        <span class="n">min_error</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">)</span>
+        <span class="n">min_error</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">shifting_width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">shifting_width</span> <span class="o">=</span> <span class="n">shifting_width</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shifting_width</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -248,8 +251,8 @@
                                        <span class="n">shift_step</span><span class="p">)</span>
         <span class="c1"># stored like shifting_width, so the refits done while cleaning the</span>
         <span class="c1"># candidates keep the same range</span>
-        <span class="k">if</span> <span class="s1">&#39;fieldrange&#39;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">fieldrange</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;fieldrange&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'fieldrange'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">fieldrange</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'fieldrange'</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fieldrange</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">interval</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fieldexp</span><span class="p">),</span>
                                  <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fieldexp</span><span class="p">)])</span>
@@ -280,7 +283,7 @@
 <div class="viewcode-block" id="TheoMatchExpe.proportions">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.proportions">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">proportions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">print_analysis</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Computes the percentage of each one of the candidates that fit better</span>
 <span class="sd">        the experimental spectrum.</span>
 
@@ -292,12 +295,12 @@
 <span class="sd">        Return</span>
 <span class="sd">        ======</span>
 <span class="sd">        (np.array) percentages.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">total</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">percentages</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">coeffs</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span> <span class="o">/</span> <span class="n">total</span>
         <span class="k">if</span> <span class="n">print_analysis</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">percentages</span><span class="p">):</span>
-                <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">&quot; (%): &quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">percentages</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">" (%): "</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">percentages</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">percentages</span></div>
 
@@ -305,7 +308,7 @@
 <div class="viewcode-block" id="TheoMatchExpe.gradual_cleaning">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.gradual_cleaning">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">gradual_cleaning</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Removes gradually the candidates that do not weight much in the fitting</span>
 <span class="sd">        up to having all the candidates with a minimum percentage in the fitting.</span>
 <span class="sd">        It starts again from all the candidates given initially.</span>
@@ -322,7 +325,7 @@
 <span class="sd">        Return</span>
 <span class="sd">        ======</span>
 <span class="sd">        (np.array) new set of intensities.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">files_bck</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fit_shifting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">intermedia</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="n">threshold</span><span class="p">,</span> <span class="n">steps</span><span class="p">):</span>
@@ -335,7 +338,7 @@
 <div class="viewcode-block" id="TheoMatchExpe.clean_candidates">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.clean_candidates">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clean_candidates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Removes the candidates that are expected to be less than certain</span>
 <span class="sd">        percentage. It means, TheoMatchExpe.intensities and TheoMatchExpe.files</span>
 <span class="sd">        might be reduced. The fit is repeated until all the remaining</span>
@@ -351,7 +354,7 @@
 <span class="sd">        Return</span>
 <span class="sd">        ======</span>
 <span class="sd">        (np.array) new set of intensities.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">proportions</span><span class="p">()</span>
         <span class="n">condition</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">percentages</span> <span class="o">&gt;=</span> <span class="n">threshold</span>
         <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
@@ -367,16 +370,16 @@
 <span class="c1"># The subsequent functions were not addapted to shifting.</span>
 <div class="viewcode-block" id="fit_experiment">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.fit_experiment">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">fit_experiment</span><span class="p">(</span><span class="n">experiment_file</span><span class="o">=</span><span class="s1">&#39;../experiments/field_vs_spectrum.dat&#39;</span><span class="p">,</span>
-                   <span class="n">basis_pattern</span><span class="o">=</span><span class="s1">&#39;spectrum_wo_hyFiCorr.dat&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_experiment</span><span class="p">(</span><span class="n">experiment_file</span><span class="o">=</span><span class="s1">'../experiments/field_vs_spectrum.dat'</span><span class="p">,</span>
+                   <span class="n">basis_pattern</span><span class="o">=</span><span class="s1">'spectrum_wo_hyFiCorr.dat'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Collects the computed data and tries to fit it to the experiment spectrum</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
-<span class="sd">    experiment_file: str. Default=&#39;../experiments/field_vs_spectrum.dat&#39;</span>
+<span class="sd">    experiment_file: str. Default='../experiments/field_vs_spectrum.dat'</span>
 <span class="sd">        .dat field vs intensity of the experiment.</span>
-<span class="sd">    basis_pattern: str. Default=&#39;spectrum_wo_hyFiCorr.dat&#39;</span>
+<span class="sd">    basis_pattern: str. Default='spectrum_wo_hyFiCorr.dat'</span>
 <span class="sd">        pattern of the .dat files containing the spectrum of the computed spectrum.</span>
 
 <span class="sd">    Return</span>
@@ -388,13 +391,13 @@
 <span class="sd">    Note</span>
 <span class="sd">    ====</span>
 <span class="sd">    This script assumes that the basis files has a common pattern and they are all</span>
-<span class="sd">    in subdirectories of &#39;../&#39;. It also assumes that all the values of the</span>
+<span class="sd">    in subdirectories of '../'. It also assumes that all the values of the</span>
 <span class="sd">    computed intensities are defined for the same values of the field.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">fieldexp</span><span class="p">,</span> <span class="n">intensexp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">experiment_file</span><span class="p">,</span> <span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">files</span> <span class="o">=</span> <span class="n">output_terminal</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;find ../ -name &#39;</span><span class="si">{</span><span class="n">basis_pattern</span><span class="si">}</span><span class="s2">&#39; | sort&quot;</span><span class="p">,</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="n">output_terminal</span><span class="p">(</span><span class="sa">f</span><span class="s2">"find ../ -name '</span><span class="si">{</span><span class="n">basis_pattern</span><span class="si">}</span><span class="s2">' | sort"</span><span class="p">,</span>
                             <span class="n">print_output</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">files</span> <span class="o">=</span> <span class="n">files</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="n">files</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="n">field</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">files</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">usecols</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">intensities</span> <span class="o">=</span> <span class="p">[]</span>
@@ -417,10 +420,10 @@
 <div class="viewcode-block" id="create_fit_file">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.create_fit_file">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">create_fit_file</span><span class="p">(</span><span class="n">output</span><span class="p">,</span>
-                    <span class="n">experiment_file</span><span class="o">=</span><span class="s1">&#39;../experiments/field_vs_spectrum.dat&#39;</span><span class="p">,</span>
-                    <span class="n">basis_pattern</span><span class="o">=</span><span class="s1">&#39;spectrum_wo_hyFiCorr.dat&#39;</span><span class="p">,</span>
-                    <span class="n">basis_location</span><span class="o">=</span><span class="s1">&#39;../&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+                    <span class="n">experiment_file</span><span class="o">=</span><span class="s1">'../experiments/field_vs_spectrum.dat'</span><span class="p">,</span>
+                    <span class="n">basis_pattern</span><span class="o">=</span><span class="s1">'spectrum_wo_hyFiCorr.dat'</span><span class="p">,</span>
+                    <span class="n">basis_location</span><span class="o">=</span><span class="s1">'../'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Creates a .dat file with field vs intensity of the best fit to an</span>
 <span class="sd">    experiment with some given calculated spectrums.</span>
 
@@ -428,11 +431,11 @@
 <span class="sd">    ==========</span>
 <span class="sd">    output: str</span>
 <span class="sd">        name of the .dat file where you want to store the output.</span>
-<span class="sd">    experiment_file: str. Default=&#39;../experiments/field_vs_spectrum.dat&#39;</span>
+<span class="sd">    experiment_file: str. Default='../experiments/field_vs_spectrum.dat'</span>
 <span class="sd">        .dat field vs intensity of the experiment.</span>
-<span class="sd">    basis_pattern: str. Default=&#39;spectrum_wo_hyFiCorr.dat&#39;</span>
+<span class="sd">    basis_pattern: str. Default='spectrum_wo_hyFiCorr.dat'</span>
 <span class="sd">        pattern of the .dat files containing the spectrum of the computed spectrum.</span>
-<span class="sd">    basis_location: str. Default=&#39;../&#39;</span>
+<span class="sd">    basis_location: str. Default='../'</span>
 <span class="sd">        location where to search for the files with the basis_pattern.</span>
 
 <span class="sd">    Return</span>
@@ -443,17 +446,17 @@
 <span class="sd">    ====</span>
 <span class="sd">    The basis files are searched recursively in basis_location. They are</span>
 <span class="sd">    interpolated onto the field of the experiment (see TheoMatchExpe).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">files</span> <span class="o">=</span> <span class="n">output_terminal</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;find </span><span class="si">{</span><span class="n">basis_location</span><span class="si">}</span><span class="s2"> -name &#39;</span><span class="si">{</span><span class="n">basis_pattern</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">,</span> <span class="n">print_output</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">files</span> <span class="o">=</span> <span class="n">files</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="sd">    """</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="n">output_terminal</span><span class="p">(</span><span class="sa">f</span><span class="s2">"find </span><span class="si">{</span><span class="n">basis_location</span><span class="si">}</span><span class="s2"> -name '</span><span class="si">{</span><span class="n">basis_pattern</span><span class="si">}</span><span class="s2">'"</span><span class="p">,</span> <span class="n">print_output</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="n">files</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
     <span class="n">tme</span> <span class="o">=</span> <span class="n">TheoMatchExpe</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">experiment_file</span><span class="p">)</span>
     <span class="n">field</span> <span class="o">=</span> <span class="n">tme</span><span class="o">.</span><span class="n">fieldexp</span>
     <span class="n">inten</span> <span class="o">=</span> <span class="n">tme</span><span class="o">.</span><span class="n">intensfit</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">outfile</span><span class="p">:</span>
-        <span class="n">outfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;# field intensity</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">outfile</span><span class="p">:</span>
+        <span class="n">outfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'# field intensity</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">inten</span><span class="p">):</span>
-            <span class="n">outfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s1"> </span><span class="se">\t</span><span class="s1"> </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1"> </span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></div>
+            <span class="n">outfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s1"> </span><span class="se">\t</span><span class="s1"> </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1"> </span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span></div>
 
 
 
@@ -461,7 +464,7 @@
 <div class="viewcode-block" id="spect_w_experiment">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.spect_w_experiment">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">spect_w_experiment</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">theory</span><span class="p">,</span> <span class="n">output</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fits the peak of the theoretical spectrum into the experimental value at</span>
 <span class="sd">    that value of the field and saves a plot of both spectra.</span>
 
@@ -479,7 +482,7 @@
 <span class="sd">    Return</span>
 <span class="sd">    ======</span>
 <span class="sd">    (None) it saves the plot of both spectra in output.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">fieldexp</span><span class="p">,</span> <span class="n">intensexp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">field</span><span class="p">,</span> <span class="n">intens</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">theory</span><span class="p">,</span> <span class="n">unpack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
@@ -489,10 +492,10 @@
     <span class="n">experiment_val</span> <span class="o">=</span><span class="n">intensexp</span><span class="p">[</span><span class="n">closest_exp_index</span><span class="p">]</span>
     <span class="n">intens</span> <span class="o">=</span> <span class="n">intens</span> <span class="o">*</span> <span class="n">experiment_val</span> <span class="o">/</span> <span class="n">intens</span><span class="p">[</span><span class="n">maxintensity_index</span><span class="p">]</span>
 
-    <span class="n">sp</span> <span class="o">=</span> <span class="n">StandardPlotter</span><span class="p">(</span><span class="n">ax_pref</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;xlabel&#39;</span><span class="p">:</span> <span class="s1">&#39;Field [T]&#39;</span><span class="p">,</span>
-                                  <span class="s1">&#39;ylabel&#39;</span><span class="p">:</span> <span class="s1">&#39;Intensity [a.u]&#39;</span><span class="p">})</span>
-    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">intens</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">data_label</span><span class="o">=</span><span class="s1">&#39;Theory&#39;</span><span class="p">)</span>
-    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">fieldexp</span><span class="p">,</span> <span class="n">intensexp</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">color_plot</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">data_label</span><span class="o">=</span><span class="s1">&#39;Experiment&#39;</span><span class="p">)</span>
+    <span class="n">sp</span> <span class="o">=</span> <span class="n">StandardPlotter</span><span class="p">(</span><span class="n">ax_pref</span><span class="o">=</span><span class="p">{</span><span class="s1">'xlabel'</span><span class="p">:</span> <span class="s1">'Field [T]'</span><span class="p">,</span>
+                                  <span class="s1">'ylabel'</span><span class="p">:</span> <span class="s1">'Intensity [a.u]'</span><span class="p">})</span>
+    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">intens</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">data_label</span><span class="o">=</span><span class="s1">'Theory'</span><span class="p">)</span>
+    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">fieldexp</span><span class="p">,</span> <span class="n">intensexp</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">color_plot</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">data_label</span><span class="o">=</span><span class="s1">'Experiment'</span><span class="p">)</span>
     <span class="n">sp</span><span class="o">.</span><span class="n">spaces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">borders</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.98</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">]])</span>
     <span class="n">sp</span><span class="o">.</span><span class="n">axis_setter</span><span class="p">(</span><span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">sp</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">output</span><span class="p">)</span></div>
@@ -503,7 +506,7 @@
 <div class="viewcode-block" id="best_fit">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.best_fit">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">best_fit</span><span class="p">(</span><span class="n">experiment</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">fieldrange</span><span class="p">,</span> <span class="o">*</span><span class="n">argv</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Fits an experimental spectrum with the computed spectra of several</span>
 <span class="sd">    candidates, keeps the candidates that contribute at least 5 % to the fit,</span>
 <span class="sd">    prints their percentages and saves a plot of the fit.</span>
@@ -517,7 +520,7 @@
 <span class="sd">        name of the png file where the plot is stored.</span>
 <span class="sd">    fieldrange: str</span>
 <span class="sd">        [min, max] field range to fit in python list format, e.g.</span>
-<span class="sd">        &#39;[640, 650]&#39;. Use &#39;&#39; to fit the whole range. The range is marked with</span>
+<span class="sd">        '[640, 650]'. Use '' to fit the whole range. The range is marked with</span>
 <span class="sd">        dotted lines in the plot.</span>
 <span class="sd">    *argv: str</span>
 <span class="sd">        paths to the .dat files containing the computed spectra of the</span>
@@ -532,8 +535,8 @@
 <span class="sd">    ====</span>
 <span class="sd">    The experimental field is shifted up to 10 units in both directions (in</span>
 <span class="sd">    steps of 0.2) to find the best fit. See TheoMatchExpe.fit_shifting.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">fieldrange</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">fieldrange</span> <span class="o">==</span> <span class="s1">''</span><span class="p">:</span>
         <span class="n">fieldrange</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">fieldrange</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">fieldrange</span><span class="p">)</span>
@@ -545,19 +548,19 @@
     <span class="n">tme</span><span class="o">.</span><span class="n">gradual_cleaning</span><span class="p">(</span><span class="n">threshold</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
     <span class="n">tme</span><span class="o">.</span><span class="n">proportions</span><span class="p">(</span><span class="n">print_analysis</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-    <span class="n">sp</span> <span class="o">=</span> <span class="n">StandardPlotter</span><span class="p">(</span><span class="n">ax_pref</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;xlabel&#39;</span><span class="p">:</span> <span class="s1">&#39;Field [T]&#39;</span><span class="p">,</span>
-                                  <span class="s1">&#39;ylabel&#39;</span><span class="p">:</span> <span class="s1">&#39;Intensity [a.u]&#39;</span><span class="p">},</span>
-                     <span class="n">plot_pref</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;pstyle&#39;</span><span class="p">:</span> <span class="s1">&#39;-&#39;</span><span class="p">})</span>
-    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">tme</span><span class="o">.</span><span class="n">fieldexp</span> <span class="o">+</span> <span class="n">tme</span><span class="o">.</span><span class="n">shift</span><span class="p">,</span> <span class="n">tme</span><span class="o">.</span><span class="n">intensexp</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">color_plot</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">data_label</span><span class="o">=</span><span class="s1">&#39;Experiment&#39;</span><span class="p">)</span>
-    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">tme</span><span class="o">.</span><span class="n">fieldexp</span><span class="p">,</span> <span class="n">tme</span><span class="o">.</span><span class="n">intensfit</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">data_label</span><span class="o">=</span><span class="s1">&#39;Fit&#39;</span><span class="p">)</span>
-    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">tme</span><span class="o">.</span><span class="n">fieldexp</span><span class="p">,</span> <span class="n">tme</span><span class="o">.</span><span class="n">coeffs</span> <span class="o">*</span> <span class="n">tme</span><span class="o">.</span><span class="n">intensities</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">);</span>
+    <span class="n">sp</span> <span class="o">=</span> <span class="n">StandardPlotter</span><span class="p">(</span><span class="n">ax_pref</span><span class="o">=</span><span class="p">{</span><span class="s1">'xlabel'</span><span class="p">:</span> <span class="s1">'Field [T]'</span><span class="p">,</span>
+                                  <span class="s1">'ylabel'</span><span class="p">:</span> <span class="s1">'Intensity [a.u]'</span><span class="p">},</span>
+                     <span class="n">plot_pref</span><span class="o">=</span><span class="p">{</span><span class="s1">'pstyle'</span><span class="p">:</span> <span class="s1">'-'</span><span class="p">})</span>
+    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">tme</span><span class="o">.</span><span class="n">fieldexp</span> <span class="o">+</span> <span class="n">tme</span><span class="o">.</span><span class="n">shift</span><span class="p">,</span> <span class="n">tme</span><span class="o">.</span><span class="n">intensexp</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">color_plot</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">data_label</span><span class="o">=</span><span class="s1">'Experiment'</span><span class="p">)</span>
+    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">tme</span><span class="o">.</span><span class="n">fieldexp</span><span class="p">,</span> <span class="n">tme</span><span class="o">.</span><span class="n">intensfit</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">data_label</span><span class="o">=</span><span class="s1">'Fit'</span><span class="p">)</span>
+    <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">(</span><span class="n">tme</span><span class="o">.</span><span class="n">fieldexp</span><span class="p">,</span> <span class="n">tme</span><span class="o">.</span><span class="n">coeffs</span> <span class="o">*</span> <span class="n">tme</span><span class="o">.</span><span class="n">intensities</span><span class="p">,</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">);</span>
     <span class="k">if</span> <span class="n">fieldrange</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">([</span><span class="n">fieldrange</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fieldrange</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">,</span> <span class="n">color_plot</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">);</span>
-        <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">([</span><span class="n">fieldrange</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">fieldrange</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">,</span> <span class="n">color_plot</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">);</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">([</span><span class="n">fieldrange</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">fieldrange</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">':'</span><span class="p">,</span> <span class="n">color_plot</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">plot_data</span><span class="p">([</span><span class="n">fieldrange</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">fieldrange</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pstyle</span><span class="o">=</span><span class="s1">':'</span><span class="p">,</span> <span class="n">color_plot</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span>
     <span class="n">sp</span><span class="o">.</span><span class="n">spaces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">borders</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.98</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">]])</span>
     <span class="n">sp</span><span class="o">.</span><span class="n">axis_setter</span><span class="p">(</span><span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">sp</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;shifting of: &#39;</span><span class="p">,</span> <span class="n">tme</span><span class="o">.</span><span class="n">shift</span><span class="p">)</span></div>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'shifting of: '</span><span class="p">,</span> <span class="n">tme</span><span class="o">.</span><span class="n">shift</span><span class="p">)</span></div>
 
 
 
@@ -565,37 +568,37 @@
 <div class="viewcode-block" id="mat2dat">
 <a class="viewcode-back" href="../../modules/eproducer.html#eproducer.best_fit.mat2dat">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mat2dat</span><span class="p">(</span><span class="n">file_field</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">file_spectrum</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Converts an experimental spectrum stored in MATLAB .mat files into a .dat</span>
 <span class="sd">    file with two columns: field and spectrum.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ==========</span>
 <span class="sd">    file_field: str</span>
-<span class="sd">        .mat file containing the field in a variable called &#39;fieldexp&#39;.</span>
+<span class="sd">        .mat file containing the field in a variable called 'fieldexp'.</span>
 <span class="sd">    file_spectrum: str</span>
-<span class="sd">        .mat file containing the intensities in a variable called &#39;specexp&#39;.</span>
+<span class="sd">        .mat file containing the intensities in a variable called 'specexp'.</span>
 <span class="sd">    output: str</span>
 <span class="sd">        name of the .dat file where the field vs spectrum is saved.</span>
 
 <span class="sd">    Return</span>
 <span class="sd">    ======</span>
 <span class="sd">    (None) it creates the .dat file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">loadmat</span><span class="p">(</span><span class="n">file_field</span><span class="p">)</span>
-        <span class="n">field</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;fieldexp&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+        <span class="n">field</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'fieldexp'</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">loadmat</span><span class="p">(</span><span class="n">file_spectrum</span><span class="p">)</span>
-        <span class="n">spectrum</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;specexp&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+        <span class="n">spectrum</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'specexp'</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
     <span class="k">except</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;error reading matlab data, be sure that the name of&quot;</span> <span class="o">+</span>
-                         <span class="s2">&quot;the data is fieldexp and specexp&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"error reading matlab data, be sure that the name of"</span> <span class="o">+</span>
+                         <span class="s2">"the data is fieldexp and specexp"</span><span class="p">)</span>
 
     <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">field</span><span class="p">],</span> <span class="p">[</span><span class="n">spectrum</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
-        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;# field spectrum</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fil</span><span class="p">:</span>
+        <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"# field spectrum</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
-            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="se">\t</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="n">fil</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="se">\t</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span></div>
 
 </pre></div>
 

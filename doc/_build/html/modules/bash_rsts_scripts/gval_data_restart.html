@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Script of EPRoducer gval_data_restart &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=32ed3f93" />
 
   
@@ -16,8 +16,9 @@
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../../about.html" />
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -106,50 +107,50 @@
 
 <span class="c1"># ----- definition of functions -----------------------------------------------</span>
 print_help<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span>
 <span class="s2">takes a list of xyz files and restarts the gval workflow for those files. This</span>
 <span class="s2">is useful when the previous run failed or was interrupted.</span>
 <span class="s2">  </span>
 <span class="s2">  -f  &lt;file&gt; file with list of xyz files to restart in the current directory.</span>
 <span class="s2">  -p  &lt;n processors&gt; number of processors.</span>
-<span class="s2">  -J  &lt;job options&gt; additional job options, e.g., \&quot;--partition=cpu\&quot;.</span>
+<span class="s2">  -J  &lt;job options&gt; additional job options, e.g., \"--partition=cpu\".</span>
 <span class="s2">  -P  use for preemptionable jobs.</span>
-<span class="s2">  -o  add &#39;-R&#39; to restart, &#39;-o&#39; to avoid optimization or &#39;-b&#39; to avoid</span>
+<span class="s2">  -o  add '-R' to restart, '-o' to avoid optimization or '-b' to avoid</span>
 <span class="s2">      frequencies...</span>
 
 <span class="s2">  -v  verbose.</span>
 <span class="s2">  -h  prints this message.</span>
-<span class="s2">&quot;</span>
+<span class="s2">"</span>
 <span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 <span class="o">}</span>
 
 <span class="c1"># ----- set up starts ---------------------------------------------------------</span>
 <span class="c1"># General variables</span>
-<span class="nv">job_options</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
-<span class="nv">preemption</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
-<span class="k">while</span><span class="w"> </span><span class="nb">getopts</span><span class="w"> </span><span class="s1">&#39;p:f:J:o:Pvh&#39;</span><span class="w"> </span>flag<span class="p">;</span>
+<span class="nv">job_options</span><span class="o">=</span><span class="s2">""</span>
+<span class="nv">preemption</span><span class="o">=</span><span class="s2">""</span>
+<span class="k">while</span><span class="w"> </span><span class="nb">getopts</span><span class="w"> </span><span class="s1">'p:f:J:o:Pvh'</span><span class="w"> </span>flag<span class="p">;</span>
 <span class="k">do</span>
-<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">flag</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">in</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">flag</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="k">in</span>
 <span class="w">    </span>f<span class="o">)</span><span class="w"> </span><span class="nv">xyz_files</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>p<span class="o">)</span><span class="w"> </span><span class="nv">processors</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>J<span class="o">)</span><span class="w"> </span><span class="nv">job_options</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>o<span class="o">)</span><span class="w"> </span><span class="nv">other_flags</span><span class="o">=</span><span class="si">${</span><span class="nv">OPTARG</span><span class="si">}</span><span class="w"> </span><span class="p">;;</span>
-<span class="w">    </span>P<span class="o">)</span><span class="w"> </span><span class="nv">preemption</span><span class="o">=</span><span class="s1">&#39;-P&#39;</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">    </span>P<span class="o">)</span><span class="w"> </span><span class="nv">preemption</span><span class="o">=</span><span class="s1">'-P'</span><span class="w"> </span><span class="p">;;</span>
 
-<span class="w">    </span>v<span class="o">)</span><span class="w"> </span><span class="nv">verbose</span><span class="o">=</span><span class="s1">&#39;true&#39;</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">    </span>v<span class="o">)</span><span class="w"> </span><span class="nv">verbose</span><span class="o">=</span><span class="s1">'true'</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">    </span>h<span class="o">)</span><span class="w"> </span>print_help<span class="w"> </span><span class="p">;;</span>
-<span class="w">    </span>*<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;for usage check: eproducer &lt;function&gt; -h&quot;</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;;</span>
+<span class="w">    </span>*<span class="o">)</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"for usage check: eproducer &lt;function&gt; -h"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">;;</span>
 <span class="w">  </span><span class="k">esac</span>
 <span class="k">done</span>
 
-<span class="nb">source</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>eproducer<span class="w"> </span>basics<span class="w"> </span>-path<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span>submit_dataset<span class="w"> </span><span class="nv">$verbose</span>
+<span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>eproducer<span class="w"> </span>basics<span class="w"> </span>-path<span class="k">)</span><span class="s2">"</span><span class="w"> </span>submit_dataset<span class="w"> </span><span class="nv">$verbose</span>
 
 <span class="c1"># starting information</span>
-verbose<span class="w"> </span><span class="s2">&quot;JOB information&quot;</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot; * Date:&quot;</span>
+verbose<span class="w"> </span><span class="s2">"JOB information"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">" * Date:"</span>
 date
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot; * Command:&quot;</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$0</span><span class="s2">&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$@</span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">" * Command:"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
 
 <span class="c1"># ---- BODY -------------------------------------------------------------------</span>
 
@@ -158,29 +159,29 @@ mapfile<span class="w"> </span>-t<span class="w"> </span>all_files<span class="w
 
 <span class="k">for</span><span class="w"> </span>xyz_file<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="si">${</span><span class="nv">all_files</span><span class="p">[@]</span><span class="si">}</span>
 <span class="k">do</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;  - </span><span class="nv">$xyz_file</span><span class="s2">&quot;</span>
-<span class="w">  </span><span class="nv">info</span><span class="o">=</span><span class="k">$(</span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;2p&quot;</span><span class="w"> </span><span class="nv">$xyz_file</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s2">&quot;s/;/\n/g&quot;</span><span class="k">)</span>
-<span class="w">  </span><span class="nv">charge</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$info</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;total_charge&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="k">)</span>
-<span class="w">  </span><span class="nv">multi</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$info</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;multiplicity&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="k">)</span>
-<span class="w">  </span><span class="nv">radical</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$info</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;heavy_atom_missing_idxs&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="k">)</span>
-<span class="w">  </span><span class="nv">charged_a</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$info</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;atom_chargerelevant_idx&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="k">)</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  - </span><span class="nv">$xyz_file</span><span class="s2">"</span>
+<span class="w">  </span><span class="nv">info</span><span class="o">=</span><span class="k">$(</span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">"2p"</span><span class="w"> </span><span class="nv">$xyz_file</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s2">"s/;/\n/g"</span><span class="k">)</span>
+<span class="w">  </span><span class="nv">charge</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$info</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'total_charge'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $2}'</span><span class="k">)</span>
+<span class="w">  </span><span class="nv">multi</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$info</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'multiplicity'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $2}'</span><span class="k">)</span>
+<span class="w">  </span><span class="nv">radical</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$info</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'heavy_atom_missing_idxs'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $2}'</span><span class="k">)</span>
+<span class="w">  </span><span class="nv">charged_a</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$info</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'atom_chargerelevant_idx'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $2}'</span><span class="k">)</span>
 <span class="w">  </span><span class="nv">name</span><span class="o">=</span><span class="si">${</span><span class="nv">xyz_file</span><span class="p">##*/</span><span class="si">}</span>
 
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$preemption</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;-P&quot;</span><span class="w"> </span><span class="o">]]</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$preemption</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"-P"</span><span class="w"> </span><span class="o">]]</span>
 <span class="w">  </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$job_options</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span>qos<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">job_options</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$job_options</span><span class="s2"> --qos=low&quot;</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$job_options</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span>qos<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nv">job_options</span><span class="o">=</span><span class="s2">"</span><span class="nv">$job_options</span><span class="s2"> --qos=low"</span>
 <span class="w">  </span><span class="k">fi</span>
 
 <span class="w">  </span>sbatch<span class="w"> </span>-n<span class="w"> </span><span class="nv">$processors</span><span class="w"> </span><span class="nv">$priority</span><span class="w"> </span>-J<span class="w"> </span><span class="si">${</span><span class="nv">name</span><span class="p">%.xyz</span><span class="si">}</span><span class="w">  </span><span class="nv">$job_options</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="k">$(</span>eproducer<span class="w"> </span>gval_workflow<span class="w"> </span>-path<span class="k">)</span><span class="w"> </span>-c<span class="w"> </span><span class="nv">$charge</span><span class="w"> </span><span class="se">\</span>
 <span class="w">                                    </span>-m<span class="w"> </span><span class="nv">$multi</span><span class="w"> </span><span class="se">\</span>
-<span class="w">                                    </span>-f<span class="w"> </span><span class="s2">&quot;g</span><span class="nv">$radical</span><span class="s2">,</span><span class="si">${</span><span class="nv">charged_a</span><span class="si">}</span><span class="s2">d3&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">                                    </span>-f<span class="w"> </span><span class="s2">"g</span><span class="nv">$radical</span><span class="s2">,</span><span class="si">${</span><span class="nv">charged_a</span><span class="si">}</span><span class="s2">d3"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">                                    </span>-n<span class="w"> </span><span class="si">${</span><span class="nv">xyz_file</span><span class="p">%.xyz</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">                                    </span>-v<span class="w"> </span>-s<span class="w"> </span>-p<span class="w"> </span><span class="nv">$processors</span><span class="w"> </span><span class="nv">$preemption</span><span class="w"> </span><span class="nv">$other_flags</span>
 <span class="k">done</span>
 
-finish<span class="w"> </span><span class="s2">&quot;submitted jobs for the radicals in the npz files in this directory:</span>
-<span class="s2">  </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">&quot;</span>
+finish<span class="w"> </span><span class="s2">"submitted jobs for the radicals in the npz files in this directory:</span>
+<span class="s2">  </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span>
 </pre></div>
 </div>
 </section>

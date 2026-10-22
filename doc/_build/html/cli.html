@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Command-line interface &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=32ed3f93" />
 
   
@@ -16,8 +16,9 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=01f34227"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
@@ -112,8 +113,8 @@ positional arguments (strings). They are split at the spaces, so they must not
 contain spaces. Each <code class="docutils literal notranslate"><span class="pre">--&lt;key&gt;</span> <span class="pre">&lt;value&gt;</span></code> is passed as a keyword argument whose
 value is evaluated as a Python expression when possible, and passed as a
 string otherwise. These values can contain spaces:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">eproducer</span> <span class="n">nrand_rad</span> <span class="n">radicals</span><span class="o">.</span><span class="n">npz</span> <span class="o">--</span><span class="n">n</span> <span class="mi">2</span> <span class="o">--</span><span class="n">Nmin</span> <span class="mi">5</span> <span class="o">--</span><span class="n">exclude</span> <span class="s2">&quot;[1, 3]&quot;</span>
-<span class="n">eproducer</span> <span class="n">extract_system_info</span> <span class="n">PYD</span><span class="o">/</span> <span class="s2">&quot;[2.0062,2.0055,2.0022]&quot;</span> <span class="o">--</span><span class="n">orca_output</span> <span class="n">model_epr</span><span class="o">.</span><span class="n">out</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">eproducer</span> <span class="n">nrand_rad</span> <span class="n">radicals</span><span class="o">.</span><span class="n">npz</span> <span class="o">--</span><span class="n">n</span> <span class="mi">2</span> <span class="o">--</span><span class="n">Nmin</span> <span class="mi">5</span> <span class="o">--</span><span class="n">exclude</span> <span class="s2">"[1, 3]"</span>
+<span class="n">eproducer</span> <span class="n">extract_system_info</span> <span class="n">PYD</span><span class="o">/</span> <span class="s2">"[2.0062,2.0055,2.0022]"</span> <span class="o">--</span><span class="n">orca_output</span> <span class="n">model_epr</span><span class="o">.</span><span class="n">out</span>
 </pre></div>
 </div>
 </section>
@@ -124,9 +125,9 @@ string otherwise. These values can contain spaces:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>eproducer extract_gvals        &lt;orca_out&gt;
 eproducer add_gval2npz         &lt;path&gt;
 eproducer extract_system_info  &lt;sys_path&gt; &lt;exp_values&gt; [--orca_output &lt;file&gt;]
-eproducer create_table_per_system  --experiment &quot;[gx, gy, gz]&quot; --systems &quot;[&#39;&lt;dir1&gt;/&#39;, ...]&quot; [--orca_file &lt;file&gt;]
-eproducer create_table_per_method  --data &quot;&lt;g-values and errors&gt;&quot; --experiment &quot;[gx, gy, gz]&quot; --methods &quot;[&#39;&lt;m1&gt;&#39;, ...]&quot;
-eproducer compute_bde          --reactants &quot;[&#39;&lt;r1.out&gt;&#39;, ...]&quot; --products &quot;[&#39;&lt;p1.out&gt;&#39;, ...]&quot;
+eproducer create_table_per_system  --experiment "[gx, gy, gz]" --systems "['&lt;dir1&gt;/', ...]" [--orca_file &lt;file&gt;]
+eproducer create_table_per_method  --data "&lt;g-values and errors&gt;" --experiment "[gx, gy, gz]" --methods "['&lt;m1&gt;', ...]"
+eproducer compute_bde          --reactants "['&lt;r1.out&gt;', ...]" --products "['&lt;p1.out&gt;', ...]"
 </pre></div>
 </div>
 </section>
@@ -141,8 +142,8 @@ eproducer mat2dat              &lt;file_field&gt; &lt;file_spectrum&gt; &lt;outp
 </section>
 <section id="structure-utilities">
 <h3>Structure utilities<a class="headerlink" href="#structure-utilities" title="Link to this heading"></a></h3>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>eproducer ext_xyz_from_npz     &lt;npz_file&gt; [--selection &quot;[i, j, ...]&quot;] [--create_xyz_files False]
-eproducer nrand_rad            &lt;npz_file&gt; [--n &lt;n&gt;] [--Nmin &lt;N&gt;] [--entry &lt;entry&gt;] [--exclude &quot;[i, j, ...]&quot;]
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>eproducer ext_xyz_from_npz     &lt;npz_file&gt; [--selection "[i, j, ...]"] [--create_xyz_files False]
+eproducer nrand_rad            &lt;npz_file&gt; [--n &lt;n&gt;] [--Nmin &lt;N&gt;] [--entry &lt;entry&gt;] [--exclude "[i, j, ...]"]
 eproducer heavya_idx_from_ref  &lt;ref_mol_xyz&gt; &lt;rad_mol_xyz&gt; &lt;index&gt; [engine]
 eproducer rad_loc              &lt;ref_mol_xyz&gt; &lt;rad_mol_xyz&gt; [engine]
 eproducer iHFC_fromxyz         &lt;file&gt; &lt;radicals&gt; &lt;depth&gt;
@@ -171,7 +172,7 @@ eproducer basics -path         # path to basics.sh, sourced by the scripts above
 it. This is useful to submit it with <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> or to pass values that contain
 spaces, because <code class="docutils literal notranslate"><span class="pre">eproducer</span> <span class="pre">&lt;script&gt;</span> <span class="pre">...</span></code> joins the arguments with spaces and
 loses their quotes:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$(eproducer spectrum_from_gval -path) -g &#39;[ 2.0 2.0 2.0 ]&#39; -e experiment.dat
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$(eproducer spectrum_from_gval -path) -g '[ 2.0 2.0 2.0 ]' -e experiment.dat
 </pre></div>
 </div>
 <p>The flags of each script are described in <a class="reference internal" href="modules/eproducer.html#shell-scripts"><span class="std std-ref">Shell scripts</span></a>.</p>
@@ -192,7 +193,7 @@ loses their quotes:</p>
 </pre></div>
 </div>
 <p>The documentation is built first if it was not built yet or if its sources
-or the package changed after the last build (see <a class="reference internal" href="install.html#build-doc"><span class="std std-ref">Build the documentation</span></a>). If no
+or the package changed after the last build (see <span class="xref std std-ref">build-doc</span>). If no
 browser can be opened, e.g. in a cluster without a display, open the printed
 file in your browser.</p>
 </section>

@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tutorials &mdash; EPRoducer</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=32ed3f93" />
 
   
@@ -16,8 +16,9 @@
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=01f34227"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
@@ -53,7 +54,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../modules/eproducer.html">eproducer package</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Tutorials</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="EPRspectrum/tutorial_EPR.html">Theoretical EPR spectrum</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#quantifying-the-quality-of-a-fitting">Quantifying the quality of a fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EPRfitter/tutorial_EPRfitter.html">Quantifying the quality of a Fitting</a></li>
 </ul>
 </li>
 </ul>
@@ -99,22 +100,26 @@
 <li class="toctree-l2"><a class="reference internal" href="EPRspectrum/tutorial_EPR.html#fit">Fit</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="EPRfitter/tutorial_EPRfitter.html">Quantifying the quality of a Fitting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="EPRfitter/tutorial_EPRfitter.html#Best-fitting-of-a-function-as-a-linear-combination-of-another">Best fitting of a function as a linear combination of another</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EPRfitter/tutorial_EPRfitter.html#Fitting-a-function-that-matches-only-part-of-another">Fitting a function that matches only part of another</a></li>
+<li class="toctree-l2"><a class="reference internal" href="EPRfitter/tutorial_EPRfitter.html#Why-error-and-correlation?">Why error and correlation?</a></li>
+</ul>
+</li>
 </ul>
 </div>
-<section id="quantifying-the-quality-of-a-fitting">
-<h2>Quantifying the quality of a fitting<a class="headerlink" href="#quantifying-the-quality-of-a-fitting" title="Link to this heading"></a></h2>
-<p>This tutorial shows how <a class="reference internal" href="../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe" title="eproducer.best_fit.TheoMatchExpe"><code class="xref py py-class docutils literal notranslate"><span class="pre">eproducer.best_fit.TheoMatchExpe</span></code></a> fits a
-spectrum with others, how the shift of the field and the field range improve
-the fit, and why both the error and the correlation are reported. It is a
-Jupyter notebook: download it together with its data files into the same
-directory and open it with Jupyter.</p>
+<p>The <a class="reference internal" href="EPRfitter/tutorial_EPRfitter.html"><span class="doc">fitting tutorial</span></a> shows how
+<a class="reference internal" href="../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe" title="eproducer.best_fit.TheoMatchExpe"><code class="xref py py-class docutils literal notranslate"><span class="pre">eproducer.best_fit.TheoMatchExpe</span></code></a> fits a spectrum with others, how the
+shift of the field and the field range improve the fit, and why both the error
+and the correlation are reported. It is a Jupyter notebook: to run it, download
+it together with its data files into the same directory and open it with
+Jupyter.</p>
 <ul class="simple">
 <li><p><a class="reference download internal" download="" href="../_downloads/5583e15494bacf6993b4cc3477e21365/tutorial_EPRfitter.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">tutorial_EPRfitter.ipynb</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/b1f3e32300eb061958ac580fa5181c58/spectrum1.dat"><code class="xref download docutils literal notranslate"><span class="pre">spectrum1.dat</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/85c9018adb79fc121e354147beb3b0ef/spectrum2.dat"><code class="xref download docutils literal notranslate"><span class="pre">spectrum2.dat</span></code></a></p></li>
 <li><p><a class="reference download internal" download="" href="../_downloads/2aa83fb863d999e6dc491a04981afc9c/shifted-spectrum2.dat"><code class="xref download docutils literal notranslate"><span class="pre">shifted-spectrum2.dat</span></code></a></p></li>
 </ul>
-</section>
 </section>
 
 
