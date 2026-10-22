@@ -210,10 +210,12 @@ def open_doc(path_only=False):
         return
 
     if _doc_outdated(index):
-        if find_spec('sphinx') is None or \
-                find_spec('sphinx_rtd_theme') is None:
+        if any(find_spec(module) is None
+               for module in ['sphinx', 'sphinx_rtd_theme', 'nbsphinx',
+                              'IPython']):
             print("Sphinx is needed to build the documentation. Install it "
-                  "with 'pip install sphinx sphinx_rtd_theme'.",
+                  "with 'pip install sphinx sphinx_rtd_theme nbsphinx "
+                  "ipython' (nbsphinx also needs pandoc).",
                   file=sys.stderr)
             built = False
         else:

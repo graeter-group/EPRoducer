@@ -31,8 +31,12 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # pandoc is needed by nbsphinx to convert the notebooks
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+
           python -m pip install --upgrade pip
-          pip install sphinx sphinx-rtd-theme
+          pip install sphinx sphinx-rtd-theme nbsphinx ipython
 
           git clone https://github.com/Sucerquia/PlottingTool.git ../PlottingTool
           pip install ../PlottingTool
