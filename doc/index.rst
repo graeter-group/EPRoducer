@@ -31,7 +31,10 @@ Workflow
 #. Fit the experimental spectrum with the candidates: :mod:`eproducer.best_fit`.
 
 The :doc:`tutorial <tutorials/EPRspectrum/tutorial_EPR>` goes through these
-steps with a real example.
+steps with a real example, and :doc:`theory/index` explains the physics behind
+them: how the EPR parameters are computed from first principles, how EasySpin
+turns them into spectra, and how EPRoducer decomposes a measured spectrum into
+the spectra of the candidates.
 
 Package overview
 ----------------
@@ -62,6 +65,7 @@ Content
    about
    install
    cli
+   theory/index
    modules/eproducer
    tutorials/tutorials
 
