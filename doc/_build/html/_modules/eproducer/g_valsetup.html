@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../about.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/index.html">Theory and methods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../modules/eproducer.html">eproducer package</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorials/tutorials.html">Tutorials</a></li>
 </ul>
@@ -112,7 +113,7 @@
 <span class="sd">    ======</span>
 <span class="sd">    (dict) {element: list of indexes} with the indexes of the H, O and N</span>
 <span class="sd">    atoms grouped by element, e.g. {'H': [3, 4], 'O': [7]}. The indices start</span>
-<span class="sd">    with 1.</span>
+<span class="sd">    with 1. It is empty if there are no H, O or N atoms around the radicals.</span>
 <span class="sd">    """</span>
     <span class="n">centers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">radicals</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
     <span class="n">elements</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">atoms</span><span class="o">.</span><span class="n">get_chemical_symbols</span><span class="p">())</span>
@@ -122,7 +123,7 @@
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">depth</span><span class="p">):</span>
         <span class="n">new_neighbors</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">:</span>
-            <span class="n">neighbors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ana</span><span class="o">.</span><span class="n">all_bonds</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">neighbors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ana</span><span class="o">.</span><span class="n">all_bonds</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
             <span class="n">e_neighbors</span> <span class="o">=</span> <span class="n">elements</span><span class="p">[</span><span class="n">neighbors</span><span class="p">]</span>
             <span class="n">hydrogens</span> <span class="o">=</span> <span class="n">e_neighbors</span> <span class="o">==</span> <span class="s1">'H'</span>
             <span class="n">oxygens</span> <span class="o">=</span> <span class="n">e_neighbors</span> <span class="o">==</span> <span class="s1">'O'</span>
@@ -137,12 +138,13 @@
     <span class="c1"># Add last hydrogens</span>
     <span class="n">centers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">index</span> <span class="k">for</span> <span class="n">sublist</span> <span class="ow">in</span> <span class="n">relevant</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">sublist</span><span class="p">])</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">centers</span><span class="p">:</span>
-        <span class="n">neighbors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ana</span><span class="o">.</span><span class="n">all_bonds</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">neighbors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ana</span><span class="o">.</span><span class="n">all_bonds</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
         <span class="n">e_neighbors</span> <span class="o">=</span> <span class="n">elements</span><span class="p">[</span><span class="n">neighbors</span><span class="p">]</span>
         <span class="n">hydrogens</span> <span class="o">=</span> <span class="n">e_neighbors</span> <span class="o">==</span> <span class="s1">'H'</span>
         <span class="n">relevant</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">neighbors</span><span class="p">[</span><span class="n">hydrogens</span><span class="p">])</span>
 
-    <span class="n">relevant</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">index</span> <span class="k">for</span> <span class="n">sublist</span> <span class="ow">in</span> <span class="n">relevant</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">sublist</span><span class="p">])</span>
+    <span class="n">relevant</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">index</span> <span class="k">for</span> <span class="n">sublist</span> <span class="ow">in</span> <span class="n">relevant</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">sublist</span><span class="p">],</span>
+                        <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
     <span class="n">relevant</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">relevant</span><span class="p">)</span>
     <span class="n">separated_relevant</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">element</span>  <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elements</span><span class="p">[</span><span class="n">relevant</span><span class="p">]):</span>

@@ -1,0 +1,364 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decomposing EPR spectra with EPRoducer &mdash; EPRoducer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=32ed3f93" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Beyond the candidates: machine learning" href="machine_learning.html" />
+    <link rel="prev" title="Numerical EPR spectra" href="numerical_spectra.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Theory and methods</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html">EPR parameters from first principles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_spectra.html">Numerical EPR spectra</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Decomposing EPR spectra with EPRoducer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#candidate-radicals-and-their-epr-parameters">Candidate radicals and their EPR parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#simulated-spectra">Simulated spectra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linear-combination-of-candidates">Linear combination of candidates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">Beyond the candidates: machine learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/eproducer.html">eproducer package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorials.html">Tutorials</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">EPRoducer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Theory and methods</a></li>
+      <li class="breadcrumb-item active">Decomposing EPR spectra with EPRoducer</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/theory/eproducer_method.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="decomposing-epr-spectra-with-eproducer">
+<span id="eproducer-method"></span><h1>Decomposing EPR spectra with EPRoducer<a class="headerlink" href="#decomposing-epr-spectra-with-eproducer" title="Link to this heading"></a></h1>
+<p>The usual interpretation of an EPR spectrum adjusts the parameters of the spin
+Hamiltonian, namely the <span class="math notranslate nohighlight">\(g\)</span> values, the hyperfine couplings and the line
+widths, by trial and error until a simulation matches the measurement. When
+several radicals share a powder spectrum, however, many parameter sets
+reproduce the same line shape. The fitted numbers alone then do not reveal
+which structures carry the unpaired electrons.</p>
+<p>EPRoducer reverses the procedure. It proposes candidate radicals, computes
+their EPR parameters from first principles with ORCA (<a class="reference internal" href="epr_parameters.html"><span class="doc">EPR parameters from first principles</span></a>),
+simulates their spectra with EasySpin (<a class="reference internal" href="numerical_spectra.html"><span class="doc">Numerical EPR spectra</span></a>), and searches
+for the combination of candidates that reproduces the measurement. Given that
+the fit then varies only the weight of each candidate, every parameter of the
+spin Hamiltonian keeps a structural origin.</p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/eproducer_workflow.png"><img alt="../_images/eproducer_workflow.png" src="../_images/eproducer_workflow.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Workflow of EPRoducer. a) Each candidate radical results from removing one
+hydrogen atom from a reference molecule, here a model of the DOPA side
+chain that yields two phenoxyl radicals (R<sub>1</sub>, R<sub>2</sub>) and one
+benzylic radical (R<sub>3</sub>). b) ORCA computes the EPR parameters of
+every candidate. It optimizes the geometry with B3LYP/EPR-II and computes
+the <span class="math notranslate nohighlight">\(g\)</span> tensor with GIAOs, the hyperfine tensors of nearby H and N
+nuclei and, optionally, the BDEs with M06-2X. c) EasySpin simulates the
+solid-state powder spectrum of every candidate from these parameters. d) A
+non-negative linear combination of the simulated spectra, together with a
+rigid field shift <span class="math notranslate nohighlight">\(\delta\)</span>, fits the experimental spectrum (grey),
+and the dashed curves show the weighted contribution of each candidate. e)
+A gradual pruning removes the candidates whose share <span class="math notranslate nohighlight">\(p_k\)</span> falls
+below a threshold, here 5%, and refits the remaining ones. The spectra and
+weights are illustrative.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The <a class="reference internal" href="../tutorials/EPRspectrum/tutorial_EPR.html"><span class="doc">tutorial</span></a> goes through these
+steps with a real example. The sections below explain what happens in each of
+them.</p>
+<section id="candidate-radicals-and-their-epr-parameters">
+<span id="epr-candidates"></span><h2>Candidate radicals and their EPR parameters<a class="headerlink" href="#candidate-radicals-and-their-epr-parameters" title="Link to this heading"></a></h2>
+<p>Each candidate encodes one hypothesis about where the unpaired electron sits.
+We start from a closed-shell parent molecule that represents the chemistry
+expected in the sample, such as a fragment of a crosslink (panel a), optimize
+it, and remove the hydrogen atoms whose abstraction would create the radicals
+of interest. A further deprotonation can change the total charge and, with it,
+the distribution of charge and spin over the atoms around the radical centre.
+Every candidate therefore carries its own charge and a doublet multiplicity,
+and the subsequent calculations treat it as an independent molecule.</p>
+<p>EPRoducer computes the EPR parameters of every candidate with ORCA
+<a class="reference internal" href="references.html#neese2022" id="id1"><span>[Neese2022]</span></a> (panel b):</p>
+<ol class="arabic simple">
+<li><p><strong>Optimization.</strong> Each candidate is optimized with the B3LYP functional and
+the EPR-II basis set, which is replaced by def2-TZVP for P, S, Cl and Br,
+since EPR-II does not cover them.</p></li>
+<li><p><strong>g tensor.</strong> At the optimized geometry, the same level of theory yields
+the <span class="math notranslate nohighlight">\(\mathbf{g}\)</span> tensor, with gauge-including atomic orbitals that
+remove the dependence on the gauge origin <a class="reference internal" href="references.html#ditchfield1974" id="id2"><span>[Ditchfield1974]</span></a> (see
+<a class="reference internal" href="epr_parameters.html#gauge-origin"><span class="std std-ref">Gauge origin</span></a>).</p></li>
+<li><p><strong>Hyperfine tensors.</strong> They cost more and, as explained in
+<a class="reference internal" href="#epr-simulated"><span class="std std-ref">Simulated spectra</span></a>, shape high-field spectra little. Their effect also
+decreases with the distance from the radical centre, so EPRoducer computes
+them only for selected nuclei. Starting from the atoms that may host the
+radical, it walks along the bonds up to a chosen number of connected
+neighbours and collects the atoms with relevant nuclear spin, i.e. the
+hydrogens (<span class="math notranslate nohighlight">\(I=1/2\)</span>) and nitrogens (<span class="math notranslate nohighlight">\(I=1\)</span>) of organic molecules.</p></li>
+<li><p><strong>Enthalpies (optional).</strong> A re-optimization and frequency calculation at
+the M06-2X/def2-TZVP level provides the enthalpies that the bond
+dissociation enthalpies (BDEs) require. BDEs can be used as an additional
+stability measure of the candidates.</p></li>
+</ol>
+<div class="admonition-in-eproducer admonition">
+<p class="admonition-title">In EPRoducer</p>
+<p><a class="reference internal" href="../modules/eproducer.html#doc-gval-workflow"><span class="std std-ref">gval_workflow</span></a> runs these steps for one
+candidate (<a class="reference internal" href="../modules/eproducer.html#doc-gval-dataset"><span class="std std-ref">gval_dataset</span></a> for many radicals of an
+npz dataset):</p>
+<ul class="simple">
+<li><p><code class="code docutils literal notranslate"><span class="pre">-c</span></code> and <code class="code docutils literal notranslate"><span class="pre">-m</span></code>: charge and multiplicity (2 by default).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-x</span></code>: functional and basis set of the EPR calculation (B3LYP
+EPR-II by default).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-f</span></code>: atoms included in the hyperfine calculation. An argument
+that starts with <code class="code docutils literal notranslate"><span class="pre">g</span></code> guesses them with
+<a class="reference internal" href="../modules/eproducer.html#eproducer.g_valsetup.HFC_relevantA" title="eproducer.g_valsetup.HFC_relevantA"><code class="xref py py-func docutils literal notranslate"><span class="pre">eproducer.g_valsetup.HFC_relevantA()</span></code></a>, which collects the H, O and N
+atoms (and the H atoms bonded to O and N) within <code class="code docutils literal notranslate"><span class="pre">d</span></code> bonds of the
+given atoms, e.g. <code class="code docutils literal notranslate"><span class="pre">'g1,4d2'</span></code>.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-g</span></code>/<code class="code docutils literal notranslate"><span class="pre">-r</span></code>: guess the radical centre by comparison with the
+molecule before the hydrogen abstraction (see
+<a class="reference internal" href="../modules/eproducer.html#eproducer.g_valsetup.rad_loc" title="eproducer.g_valsetup.rad_loc"><code class="xref py py-func docutils literal notranslate"><span class="pre">eproducer.g_valsetup.rad_loc()</span></code></a>).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-b</span></code>: skip the M06-2X frequency calculation; <code class="code docutils literal notranslate"><span class="pre">-e</span></code>: skip the
+EPR calculation (e.g. to optimize the closed-shell parent molecule).</p></li>
+</ul>
+</div>
+<section id="bond-dissociation-enthalpies">
+<h3>Bond dissociation enthalpies<a class="headerlink" href="#bond-dissociation-enthalpies" title="Link to this heading"></a></h3>
+<p>For a homolytic cleavage <span class="math notranslate nohighlight">\(\mathrm{A}\text{-}\mathrm{B} \rightarrow
+\mathrm{A}^{\bullet} + \mathrm{B}^{\bullet}\)</span> of a bond <span class="math notranslate nohighlight">\(i\)</span>, the BDE is the
+enthalpy required to cleave that bond,</p>
+<div class="math notranslate nohighlight" id="equation-bde">
+<span class="eqno">(1)<a class="headerlink" href="#equation-bde" title="Link to this equation"></a></span>\[D_i = H(\mathrm{A}^{\bullet}) + H(\mathrm{B}^{\bullet}) - H(\mathrm{A}\text{-}\mathrm{B}) ,\]</div>
+<p>with every species relaxed to its own minimum and zero-point vibrational
+energies included. Two bonds of the same type in different molecular
+environments generally have different <span class="math notranslate nohighlight">\(D_i\)</span>. For hydrogen abstractions,
+the isolated H atom is a one-electron system that exposes the self-interaction
+error of DFT functionals. The isodesmic variant <a class="reference internal" href="references.html#hehre1970" id="id3"><span>[Hehre1970]</span></a> <a class="reference internal" href="references.html#chan2021" id="id4"><span>[Chan2021]</span></a>
+replaces <span class="math notranslate nohighlight">\(H(\mathrm{H}^{\bullet})\)</span> by the experimental BDE of a
+reference molecule <span class="math notranslate nohighlight">\(\mathrm{Y}\text{-}\mathrm{H}\)</span> that resembles the
+molecule of interest <span class="math notranslate nohighlight">\(\mathrm{X}\text{-}\mathrm{H}\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-bde-iso">
+<span class="eqno">(2)<a class="headerlink" href="#equation-bde-iso" title="Link to this equation"></a></span>\[D_i^{\mathrm{iso}}(\mathrm{X}) =
+\left[H(\mathrm{X}^{\bullet}) - H(\mathrm{Y}^{\bullet})\right]
++ \left[H(\mathrm{Y}\text{-}\mathrm{H}) - H(\mathrm{X}\text{-}\mathrm{H})\right]
++ D^{\mathrm{exp}}(\mathrm{Y}) .\]</div>
+<div class="admonition-in-eproducer admonition">
+<p class="admonition-title">In EPRoducer</p>
+<p><a class="reference internal" href="../modules/eproducer.html#eproducer.postpro.compute_bde" title="eproducer.postpro.compute_bde"><code class="xref py py-func docutils literal notranslate"><span class="pre">eproducer.postpro.compute_bde()</span></code></a> returns the enthalpy of the products
+minus that of the reactants, read from the frequency outputs of ORCA:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># BDE of the bond A-B</span>
+eproducer<span class="w"> </span>compute_bde<span class="w"> </span>--reactants<span class="w"> </span><span class="s2">"['AB_freq.out']"</span><span class="w"> </span>--products<span class="w"> </span><span class="s2">"['A_freq.out', 'B_freq.out']"</span>
+<span class="c1"># isodesmic BDE of X-H with the reference Y-H, without the term D_exp(Y)</span>
+eproducer<span class="w"> </span>compute_bde<span class="w"> </span>--reactants<span class="w"> </span><span class="s2">"['XH_freq.out', 'Y_freq.out']"</span><span class="w"> </span>--products<span class="w"> </span><span class="s2">"['X_freq.out', 'YH_freq.out']"</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="simulated-spectra">
+<span id="epr-simulated"></span><h2>Simulated spectra<a class="headerlink" href="#simulated-spectra" title="Link to this heading"></a></h2>
+<p>Once the calculations finish, EasySpin reads the ORCA output and simulates the
+powder spectrum of each candidate (panel c) with its solid-state routine
+<a class="reference internal" href="references.html#stoll2006" id="id5"><span>[Stoll2006]</span></a>, using the microwave frequency and the field range of the
+experiment. The simulation yields the absorption spectrum by default, and it
+can also return a field derivative with a given modulation amplitude. All
+candidates share one peak-to-peak line width, 1 mT unless chosen otherwise.</p>
+<p>By default, the simulation leaves out the hyperfine couplings and keeps only
+the <span class="math notranslate nohighlight">\(\mathbf{g}\)</span> tensor, because at high field the <span class="math notranslate nohighlight">\(\mathbf{g}\)</span>
+tensor dominates the spectrum, and the hyperfine correction is computationally
+expensive. A candidate with large couplings is the exception, for which the
+couplings of the selected nuclei are kept in the simulation.</p>
+<div class="admonition-in-eproducer admonition">
+<p class="admonition-title">In EPRoducer</p>
+<p><a class="reference internal" href="../modules/eproducer.html#doc-extract-eprspec"><span class="std std-ref">extract_EPRspec</span></a> simulates the spectrum of a
+candidate from its ORCA output (<code class="code docutils literal notranslate"><span class="pre">-f</span></code> keeps the hyperfine couplings).
+See <a class="reference internal" href="numerical_spectra.html#line-broadening"><span class="std std-ref">Line broadening and detection</span></a> for the meaning of its flags.</p>
+</div>
+</section>
+<section id="linear-combination-of-candidates">
+<span id="epr-lincomb"></span><h2>Linear combination of candidates<a class="headerlink" href="#linear-combination-of-candidates" title="Link to this heading"></a></h2>
+<p>EPRoducer fits the measured spectrum with a non-negative linear combination of
+the simulated candidate spectra (panel d). It normalizes the experimental
+intensity to its maximum, <span class="math notranslate nohighlight">\(I_{\mathrm{exp}}(B_m)\)</span> at the experimental
+field points <span class="math notranslate nohighlight">\(B_m\)</span>, and interpolates the simulated spectrum
+<span class="math notranslate nohighlight">\(S_k(B)\)</span> of every candidate <span class="math notranslate nohighlight">\(k\)</span> onto those points. The fit then
+solves</p>
+<div class="math notranslate nohighlight" id="equation-epr-fit">
+<span class="eqno">(3)<a class="headerlink" href="#equation-epr-fit" title="Link to this equation"></a></span>\[\min_{\delta}\ \min_{c_k \geq 0}\ \sum_m \left[ I_{\mathrm{exp}}(B_m)
+- \sum_k c_k\, S_k(B_m + \delta) \right]^2 ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(c_k\)</span> weighs candidate <span class="math notranslate nohighlight">\(k\)</span> and <span class="math notranslate nohighlight">\(\delta\)</span> shifts the field
+axis rigidly.</p>
+<ul class="simple">
+<li><p>For every <span class="math notranslate nohighlight">\(\delta\)</span>, a non-negative least-squares algorithm solves the
+inner minimization exactly, while the outer one scans <span class="math notranslate nohighlight">\(\delta\)</span> on a
+regular grid within a symmetric window and keeps the value with the smallest
+residual.</p></li>
+<li><p>The non-negativity reflects the physics, since a radical cannot contribute a
+negative absorption. It also sets the weight of every candidate that does
+not improve the fit to exactly zero.</p></li>
+<li><p>The shift absorbs small offsets in the field and microwave frequency
+calibration and, since a uniform field shift acts approximately like a
+uniform change of all <span class="math notranslate nohighlight">\(g\)</span> values, also a systematic error of the
+computed <span class="math notranslate nohighlight">\(g\)</span> values that all candidates share.</p></li>
+<li><p>An optional field window confines the comparison to the region where the
+candidates should contribute, because the fit takes the experimental
+intensity outside that window as zero. This window helps when only one part
+of the spectrum is meant to be simulated, avoiding, for example, fitting a
+part of the spectrum produced by impurities in the sample.</p></li>
+</ul>
+<section id="gradual-pruning">
+<span id="epr-pruning"></span><h3>Gradual pruning<a class="headerlink" href="#gradual-pruning" title="Link to this heading"></a></h3>
+<p>A gradual pruning keeps only the candidates that matter (panel e). It relies
+on the normalized weights</p>
+<div class="math notranslate nohighlight" id="equation-epr-proportions">
+<span class="eqno">(4)<a class="headerlink" href="#equation-epr-proportions" title="Link to this equation"></a></span>\[p_k = 100\,\frac{c_k}{\sum_j c_j} ,\]</div>
+<p>which give the percentage that each candidate contributes to the fitted
+spectrum. The pruning raises a threshold on <span class="math notranslate nohighlight">\(p_k\)</span> step by step (for
+example from 1% to 5% in steps of 1%), discarding at each step the candidates
+below it and fitting again. The gradual removal lets the weights redistribute
+after every step, instead of discarding at once a candidate that would gain
+weight once its weaker competitors leave. In the final combination, every
+candidate contributes at least the final threshold. Because all simulated
+spectra refer to the same number of spins, <span class="math notranslate nohighlight">\(p_k\)</span> estimates the share of
+radical <span class="math notranslate nohighlight">\(k\)</span> among the paramagnetic species of the sample. This pruning
+avoids overfitting and minimizes the number of chemical moieties that explain
+an EPR spectrum.</p>
+<div class="admonition-in-eproducer admonition">
+<p class="admonition-title">In EPRoducer</p>
+<p>From the terminal,</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eproducer<span class="w"> </span>best_fit<span class="w"> </span>&lt;experiment.dat&gt;<span class="w"> </span>&lt;fit.png&gt;<span class="w"> </span><span class="s1">'[min, max]'</span><span class="w"> </span>&lt;candidate1.dat&gt;<span class="w"> </span>&lt;candidate2.dat&gt;<span class="w"> </span>...
+</pre></div>
+</div>
+<p>fits the experiment with the spectra of the candidates, prints the
+percentage <span class="math notranslate nohighlight">\(p_k\)</span> of each remaining candidate and the shift
+<span class="math notranslate nohighlight">\(\delta\)</span>, and saves a plot of the fit (use <code class="code docutils literal notranslate"><span class="pre">''</span></code> instead of
+<code class="code docutils literal notranslate"><span class="pre">'[min,</span> <span class="pre">max]'</span></code> to fit the whole field range). It scans
+<span class="math notranslate nohighlight">\(\delta\)</span> within <span class="math notranslate nohighlight">\(\pm 10\)</span> field units (mT for the spectra of
+EasySpin) in steps of 0.2, and raises the pruning threshold from 0.1% to 5%
+in steps of 0.1%.</p>
+<p>From Python, <a class="reference internal" href="../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe" title="eproducer.best_fit.TheoMatchExpe"><code class="xref py py-class docutils literal notranslate"><span class="pre">eproducer.best_fit.TheoMatchExpe</span></code></a> gives control over
+every setting:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.fit_theoretical" title="eproducer.best_fit.TheoMatchExpe.fit_theoretical"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_theoretical()</span></code></a> solves the
+inner minimization of Eq. <a class="reference internal" href="#equation-epr-fit">(3)</a> for a fixed shift, with an
+optional field window (<code class="code docutils literal notranslate"><span class="pre">fieldrange</span></code>).</p></li>
+<li><p><a class="reference internal" href="../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.fit_shifting" title="eproducer.best_fit.TheoMatchExpe.fit_shifting"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit_shifting()</span></code></a> scans the shift
+(<code class="code docutils literal notranslate"><span class="pre">shifting_width</span></code>, <code class="code docutils literal notranslate"><span class="pre">shift_step</span></code>).</p></li>
+<li><p><a class="reference internal" href="../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.proportions" title="eproducer.best_fit.TheoMatchExpe.proportions"><code class="xref py py-meth docutils literal notranslate"><span class="pre">proportions()</span></code></a> computes the
+percentages of Eq. <a class="reference internal" href="#equation-epr-proportions">(4)</a>.</p></li>
+<li><p><a class="reference internal" href="../modules/eproducer.html#eproducer.best_fit.TheoMatchExpe.gradual_cleaning" title="eproducer.best_fit.TheoMatchExpe.gradual_cleaning"><code class="xref py py-meth docutils literal notranslate"><span class="pre">gradual_cleaning()</span></code></a> runs the
+gradual pruning (<code class="code docutils literal notranslate"><span class="pre">threshold</span></code>, <code class="code docutils literal notranslate"><span class="pre">steps</span></code>).</p></li>
+</ul>
+<p>Besides the residual of the fit, EPRoducer reports the Pearson correlation
+between the fitted and the experimental spectra. The <a class="reference internal" href="../tutorials/EPRfitter/tutorial_EPRfitter.html"><span class="doc">fitting
+tutorial</span></a> shows how the shift
+and the field range improve a fit and why both measures are reported.</p>
+</div>
+</section>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<p>The main limitation of the method is that it can only find what the set of
+candidates contains. A radical that is not among the candidates cannot appear
+in the fit, and choosing the candidates relies on chemical intuition and on
+prior knowledge of the sample. <a class="reference internal" href="machine_learning.html"><span class="doc">Beyond the candidates: machine learning</span></a> proposes an alternative
+to overcome this problem.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="numerical_spectra.html" class="btn btn-neutral float-left" title="Numerical EPR spectra" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="machine_learning.html" class="btn btn-neutral float-right" title="Beyond the candidates: machine learning" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Daniel Sucerquia.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

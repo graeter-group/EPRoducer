@@ -1,0 +1,526 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPR parameters from first principles &mdash; EPRoducer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=32ed3f93" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Numerical EPR spectra" href="numerical_spectra.html" />
+    <link rel="prev" title="Theory and methods" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Theory and methods</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">EPR parameters from first principles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-spin-hamiltonian">The spin Hamiltonian</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linear-response-theory">Linear response theory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-g-tensor">The g-tensor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-hyperfine-coupling">The hyperfine coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-quadrupole-coupling">The quadrupole coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#practical-recommendations">Practical recommendations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_spectra.html">Numerical EPR spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eproducer_method.html">Decomposing EPR spectra with EPRoducer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">Beyond the candidates: machine learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/eproducer.html">eproducer package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorials.html">Tutorials</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">EPRoducer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Theory and methods</a></li>
+      <li class="breadcrumb-item active">EPR parameters from first principles</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/theory/epr_parameters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="epr-parameters-from-first-principles">
+<span id="epr-parameters"></span><h1>EPR parameters from first principles<a class="headerlink" href="#epr-parameters-from-first-principles" title="Link to this heading"></a></h1>
+<section id="the-spin-hamiltonian">
+<h2>The spin Hamiltonian<a class="headerlink" href="#the-spin-hamiltonian" title="Link to this heading"></a></h2>
+<p>The theoretical reconstruction of the EPR spectrum of a radical uses an
+effective operator, the spin Hamiltonian, rather than the full molecular
+Hamiltonian. The spin Hamiltonian acts only on the spin variables of a
+fictitious electron spin <span class="math notranslate nohighlight">\(\hat{\mathbf{S}}\)</span> and of the nuclear spins
+<span class="math notranslate nohighlight">\(\hat{\mathbf{I}}^A\)</span>. A handful of parameters contain every reference to
+the spatial part of the many-electron wavefunction, and thus to the electronic
+and geometric structure <a class="reference internal" href="references.html#neese2009" id="id1"><span>[Neese2009]</span></a>. The spin Hamiltonian reads</p>
+<div class="math notranslate nohighlight" id="equation-spin-hamiltonian">
+<span class="eqno">(1)<a class="headerlink" href="#equation-spin-hamiltonian" title="Link to this equation"></a></span>\[\hat{H}_{\mathrm{SH}} =
+    \hat{\mathbf{S}}\,\mathbf{D}\,\hat{\mathbf{S}}
+    + \mu_\mathrm{B}\,\mathbf{B}\,\mathbf{g}\,\hat{\mathbf{S}}
+    + \sum_A \left[
+        \hat{\mathbf{S}}\,\mathbf{A}^A\,\hat{\mathbf{I}}^A
+        + \mu_\mathrm{N}\,\mathbf{B}\,\mathbf{g}_\mathrm{N}^A\,\hat{\mathbf{I}}^A
+        + \hat{\mathbf{I}}^A\,\mathbf{Q}^A\,\hat{\mathbf{I}}^A
+    \right]
+    + \sum_{A&lt;B} \hat{\mathbf{I}}^A\,\mathbf{J}^{AB}\,\hat{\mathbf{I}}^B ,\]</div>
+<p>where the indices <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> label the magnetic nuclei,
+<span class="math notranslate nohighlight">\(\mathbf{B}\)</span> is the magnetic flux density, and <span class="math notranslate nohighlight">\(\mu_\mathrm{B}\)</span> and
+<span class="math notranslate nohighlight">\(\mu_\mathrm{N}\)</span> are the Bohr and nuclear magnetons. The tensors carry the
+chemistry of the molecule:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf{D}\)</span>, the zero-field splitting,</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{g}\)</span>, the electron Zeeman interaction,</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{A}^A\)</span>, the hyperfine coupling to nucleus <span class="math notranslate nohighlight">\(A\)</span>,</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{Q}^A\)</span>, its quadrupole coupling, and</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{J}^{AB}\)</span>, the coupling between two nuclear spins.</p></li>
+</ul>
+<p>The simplicity of this approach makes the spin Hamiltonian so useful. It acts
+on the product basis <span class="math notranslate nohighlight">\(|S M_S\rangle |I_A M_{I_A}\rangle \cdots\)</span>, which for
+a few spins stays small enough for exact diagonalization. A set of parameters
+therefore yields a simulated spectrum at modest computational cost
+<a class="reference internal" href="references.html#neese2009" id="id2"><span>[Neese2009]</span></a>.</p>
+<p>Only part of Eq. <a class="reference internal" href="#equation-spin-hamiltonian">(1)</a> matters for the radicals that EPRoducer
+targets, i.e. organic species with a single unpaired electron,
+<span class="math notranslate nohighlight">\(S = 1/2\)</span>:</p>
+<ul class="simple">
+<li><p>The zero-field term vanishes, because <span class="math notranslate nohighlight">\(\mathbf{D}\)</span> only splits the
+sublevels of spins with <span class="math notranslate nohighlight">\(S &gt; 1/2\)</span>.</p></li>
+<li><p>The nuclear-nuclear coupling <span class="math notranslate nohighlight">\(\mathbf{J}^{AB}\)</span> stays far below the
+resolution of a continuous-wave experiment.</p></li>
+<li><p>EPR simulations neglect the chemical shift and its anisotropy in the nuclear
+Zeeman term altogether <a class="reference internal" href="references.html#stoll2006" id="id3"><span>[Stoll2006]</span></a>.</p></li>
+</ul>
+<p>The remaining terms are the electron Zeeman interaction with the parameter
+<span class="math notranslate nohighlight">\(\mathbf{g}\)</span>, the hyperfine coupling with <span class="math notranslate nohighlight">\(\mathbf{A}^A\)</span>, and the
+quadrupole coupling with <span class="math notranslate nohighlight">\(\mathbf{Q}^A\)</span>. The latter is only relevant for
+nuclei with <span class="math notranslate nohighlight">\(I &gt; 1/2\)</span>, such as <sup>14</sup>N. The rest of this page
+describes how to calculate those parameters for a given molecule.</p>
+</section>
+<section id="linear-response-theory">
+<span id="linear-response"></span><h2>Linear response theory<a class="headerlink" href="#linear-response-theory" title="Link to this heading"></a></h2>
+<p>Linear response theory connects the parameters of the spin Hamiltonian with
+the electronic structure of the radical, and it does so without the sum over
+excited states that ordinary perturbation theory requires <a class="reference internal" href="references.html#mcweeny1969" id="id4"><span>[McWeeny1969]</span></a>.
+Perturbation theory offers the most direct route to that connection, by
+treating the magnetic interactions as a perturbation of the Born-Oppenheimer
+problem, whose ground state of total spin <span class="math notranslate nohighlight">\(S\)</span> carries <span class="math notranslate nohighlight">\(2S+1\)</span>
+degenerate magnetic sublevels <a class="reference internal" href="references.html#neese2009" id="id5"><span>[Neese2009]</span></a> <a class="reference internal" href="references.html#neese2011" id="id6"><span>[Neese2011]</span></a>. Although this
+sum-over-states picture shows the physics with unmatched clarity, it is a poor
+recipe for real calculations. Its second-order terms require an infinite sum
+over excited many-electron states, whereas a practical calculation reaches at
+most a few dozen, without any general guarantee that the truncated sum
+converges <a class="reference internal" href="references.html#neese2009" id="id7"><span>[Neese2009]</span></a>. Linear response, also known in the literature as
+analytic derivative, double-perturbation theory, or coupled-perturbed
+self-consistent field (CP-SCF) method, avoids this problem. It implicitly
+contains an untruncated sum over excited states, described at the same level of
+theory as the ground state, and therefore introduces no arbitrary truncation
+into the result <a class="reference internal" href="references.html#neese2009" id="id8"><span>[Neese2009]</span></a>.</p>
+<p>Linear response treats every spin-Hamiltonian parameter as a second derivative
+of the total ground-state energy. Each parameter is bilinear in two
+perturbations, such as a component of the magnetic field, a nuclear magnetic
+moment or an electron magnetic moment, and therefore equals the second
+derivative of the energy with respect to a pair of perturbation parameters
+<span class="math notranslate nohighlight">\(\lambda\)</span> and <span class="math notranslate nohighlight">\(\kappa\)</span>. For a self-consistent field ground state,
+such as the outcome of a DFT calculation, and with basis functions that do not
+depend on the perturbations, that derivative is</p>
+<div class="math notranslate nohighlight" id="equation-second-derivative">
+<span class="eqno">(2)<a class="headerlink" href="#equation-second-derivative" title="Link to this equation"></a></span>\[\left.\frac{\partial^2 E}{\partial\lambda\,\partial\kappa}\right|_{0}
+= \sum_{\mu\nu} P_{\mu\nu}
+  \langle \varphi_\mu | \hat{h}^{\lambda\kappa} | \varphi_\nu \rangle
++ \sum_{\mu\nu} \frac{\partial P_{\mu\nu}}{\partial\kappa}
+  \langle \varphi_\mu | \hat{h}^{\lambda} | \varphi_\nu \rangle ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\varphi_\nu\)</span> are basis functions, <span class="math notranslate nohighlight">\(\hat{h}^{\lambda}\)</span> the
+derivative of the one-electron operator with respect to <span class="math notranslate nohighlight">\(\lambda\)</span>, and
+<span class="math notranslate nohighlight">\(P_{\mu\nu}\)</span> the total ground-state density matrix. The latter contains
+the coefficients of the expansion of the electronic density in the basis set
+<span class="math notranslate nohighlight">\(\{\varphi\}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\rho(\mathbf{r}) = \sum_{\mu\nu} P_{\mu\nu}\, \varphi_\mu(\mathbf{r})\, \varphi_\nu(\mathbf{r}) .\]</div>
+<p>By construction, <span class="math notranslate nohighlight">\(P_{\mu\nu}\)</span> is the sum of the spin up
+(<span class="math notranslate nohighlight">\(\uparrow\)</span>) and spin down (<span class="math notranslate nohighlight">\(\downarrow\)</span>) contributions
+<a class="reference internal" href="references.html#kohn1996" id="id9"><span>[Kohn1996]</span></a>,</p>
+<div class="math notranslate nohighlight">
+\[P_{\mu\nu} = P^\uparrow_{\mu\nu} + P^\downarrow_{\mu\nu}
+= \sum_i c^\uparrow_{\mu i}c^\uparrow_{\nu i} + \sum_i c^\downarrow_{\mu i}c^\downarrow_{\nu i} ,\]</div>
+<p>where the index <span class="math notranslate nohighlight">\(i\)</span> runs over the occupied molecular orbitals. In the
+context of EPR, the spin-density matrix is also important,</p>
+<div class="math notranslate nohighlight">
+\[P^{\uparrow-\downarrow}_{\mu\nu} = P^\uparrow_{\mu\nu} - P^\downarrow_{\mu\nu} .\]</div>
+<p>The two terms of Eq. <a class="reference internal" href="#equation-second-derivative">(2)</a> replace the first- and
+second-order terms of the perturbation sum exactly. The first needs only the
+unperturbed density, whereas the second needs the response of the density to a
+perturbation <a class="reference internal" href="references.html#neese2009" id="id10"><span>[Neese2009]</span></a>.</p>
+<p>Obtaining that response is the actual computational work. Differentiating the
+SCF equations and expanding the perturbed orbitals in the unperturbed ones
+gives a linear system, <span class="math notranslate nohighlight">\(\mathbf{A}\,\mathbf{U}^{\lambda} =
+\mathbf{V}^{\lambda}\)</span>, for the occupied-virtual mixing coefficients
+<span class="math notranslate nohighlight">\(\mathbf{U}^{\lambda}\)</span>, in which the perturbation enters only through
+<span class="math notranslate nohighlight">\(\mathbf{V}^{\lambda}\)</span>. The structure of <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> depends on the
+character of the perturbation:</p>
+<ul class="simple">
+<li><p>Electric field-like perturbations produce real, symmetric coefficients and an
+<span class="math notranslate nohighlight">\(\mathbf{A}\)</span> that carries the Coulomb term, the exchange-correlation
+kernel and the Hartree-Fock exchange.</p></li>
+<li><p>Magnetic field-like perturbations, the relevant class for EPR, produce purely
+imaginary, Hermitian coefficients. In this case, every contribution of a
+local potential cancels. Without Hartree-Fock exchange, <span class="math notranslate nohighlight">\(\mathbf{A}\)</span>
+becomes diagonal and the system solves trivially. The result is a
+sum-over-orbitals expression that superficially resembles the
+sum-over-states result but has an entirely different origin.</p></li>
+</ul>
+<p>Hybrid functionals reinstate the coupling and leave a linear system of
+dimension <span class="math notranslate nohighlight">\(N_{\mathrm{occ}} \times N_{\mathrm{virt}}\)</span>, which can reach
+hundreds of thousands of coefficients. Iterative solvers handle it without
+ever building <span class="math notranslate nohighlight">\(\mathbf{A}\)</span> explicitly <a class="reference internal" href="references.html#neese2009" id="id11"><span>[Neese2009]</span></a>.</p>
+</section>
+<section id="the-g-tensor">
+<span id="g-tensor"></span><h2>The g-tensor<a class="headerlink" href="#the-g-tensor" title="Link to this heading"></a></h2>
+<p>With the response density available, and considering <span class="math notranslate nohighlight">\(\lambda=B_k\)</span> and
+<span class="math notranslate nohighlight">\(\kappa=S_l\)</span> in Eq. <a class="reference internal" href="#equation-second-derivative">(2)</a>, every spin-Hamiltonian
+parameter becomes a closed expression over the basis functions. The
+<span class="math notranslate nohighlight">\(g\)</span>-tensor, in particular, separates into four contributions
+<a class="reference internal" href="references.html#neese2009" id="id12"><span>[Neese2009]</span></a> <a class="reference internal" href="references.html#neese2011" id="id13"><span>[Neese2011]</span></a>,</p>
+<div class="math notranslate nohighlight" id="equation-g-decomposition">
+<span class="eqno">(3)<a class="headerlink" href="#equation-g-decomposition" title="Link to this equation"></a></span>\[g_{kl} = g_\mathrm{e}\,\delta_{kl}
+       + \Delta g^{\mathrm{RMC}}\,\delta_{kl}
+       + \Delta g^{\mathrm{GC}}_{kl}
+       + \Delta g^{\mathrm{OZ/SOC}}_{kl} ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(k, l \in \{x, y, z\}\)</span> label Cartesian components and, as in all
+expressions of this page, atomic units apply. The first term is the
+free-electron value <span class="math notranslate nohighlight">\(g_\mathrm{e} = 2.002319\)</span>. It usually dominates, but
+as a natural constant it carries no information about the geometric or
+electronic structure of the molecule. That information resides entirely in the
+three remaining terms.</p>
+<p><strong>Relativistic mass correction (RMC).</strong> This term is isotropic,</p>
+<div class="math notranslate nohighlight" id="equation-g-rmc">
+<span class="eqno">(4)<a class="headerlink" href="#equation-g-rmc" title="Link to this equation"></a></span>\[\Delta g^{\mathrm{RMC}} = -\frac{\alpha^2}{S} \sum_{\mu\nu}
+P^{\uparrow-\downarrow}_{\mu\nu}\,
+\langle \varphi_\mu | \hat{T} | \varphi_\nu \rangle ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\alpha \approx 1/137\)</span> is the fine-structure constant and
+<span class="math notranslate nohighlight">\(\hat{T}\)</span> the kinetic energy operator. It weighs the kinetic energy of the
+unpaired spin density, and it corrects for the relativistic increase of the
+electron mass at high velocity.</p>
+<p><strong>Gauge correction (GC).</strong> This is a first-order correction to the spin-orbit
+coupling in the presence of the external field,</p>
+<div class="math notranslate nohighlight" id="equation-g-gc">
+<span class="eqno">(5)<a class="headerlink" href="#equation-g-gc" title="Link to this equation"></a></span>\[\Delta g^{\mathrm{GC}}_{kl} = \frac{1}{2S} \sum_{\mu\nu}
+P^{\uparrow-\downarrow}_{\mu\nu}
+\left\langle \varphi_\mu \left| \sum_A \xi(\hat r_A)
+\left[ \delta_{kl}\,\hat{\mathbf{r}}_A \cdot \hat{\mathbf{r}} - \hat r_{A,k}\, \hat r_l \right]
+\right| \varphi_\nu \right\rangle ,\]</div>
+<p>where the sum runs over all nuclei <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(\hat{\mathbf{r}}\)</span> is the
+position operator and <span class="math notranslate nohighlight">\(\hat{\mathbf{r}}_A = \hat{\mathbf{r}} -
+\mathbf{R}_A\)</span> the position operator relative to nucleus <span class="math notranslate nohighlight">\(A\)</span> at
+<span class="math notranslate nohighlight">\(\mathbf{R}_A\)</span>. The scalar operator <span class="math notranslate nohighlight">\(\xi(\hat r_A)\)</span> is the radial
+factor of the spin-orbit coupling near nucleus <span class="math notranslate nohighlight">\(A\)</span>, which in the
+one-electron form of the operator reads <span class="math notranslate nohighlight">\(\xi(\hat r_A) = \alpha^2 Z_A /
+(2 \hat r_A^3)\)</span>, with <span class="math notranslate nohighlight">\(Z_A\)</span> the nuclear charge <a class="reference internal" href="references.html#neese2009" id="id14"><span>[Neese2009]</span></a>. Because the
+RMC and GC terms are both expectation values over the unperturbed spin density,
+they need no response calculation. Both usually stay small.</p>
+<p><strong>Orbital Zeeman / spin-orbit coupling cross term (OZ/SOC).</strong> The dominant
+contribution to <span class="math notranslate nohighlight">\(\Delta\mathbf{g}\)</span> comes from the cross term between the
+spin-orbit coupling and the orbital Zeeman interaction,</p>
+<div class="math notranslate nohighlight" id="equation-g-ozsoc">
+<span class="eqno">(6)<a class="headerlink" href="#equation-g-ozsoc" title="Link to this equation"></a></span>\[\Delta g^{\mathrm{OZ/SOC}}_{kl} = \frac{1}{2S} \sum_{\mu\nu}
+\frac{\partial P^{\uparrow-\downarrow}_{\mu\nu}}{\partial B_k}
+\langle \varphi_\mu | \hat{z}^{\mathrm{SOMF}}_{l} | \varphi_\nu \rangle .\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(\partial P^{\uparrow-\downarrow}_{\mu\nu}/\partial B_k\)</span> is the
+response of the spin-density matrix to the component <span class="math notranslate nohighlight">\(k\)</span> of the external
+magnetic field. The operator <span class="math notranslate nohighlight">\(\hat{z}^{\mathrm{SOMF}}_l\)</span> is the component
+<span class="math notranslate nohighlight">\(l\)</span> of the spatial part of the spin-orbit mean-field (SOMF) operator. This
+effective one-electron operator combines the spin-orbit coupling of each
+electron in the field of the nuclei with a mean-field average of the
+two-electron spin-same-orbit and spin-other-orbit terms, which screen the
+nuclear contribution. It recovers about 99% of the full two-electron
+spin-orbit coupling <a class="reference internal" href="references.html#neese2009" id="id15"><span>[Neese2009]</span></a> <a class="reference internal" href="references.html#neese2005" id="id16"><span>[Neese2005]</span></a>. Physically, the external field
+induces orbital angular momentum in the electron cloud, and the spin-orbit
+coupling transfers it to the spin of the unpaired electron. The term is
+therefore a genuine response property that grows with the spin-orbit coupling
+of the atoms that carry spin density.</p>
+<section id="gauge-origin">
+<span id="id17"></span><h3>Gauge origin<a class="headerlink" href="#gauge-origin" title="Link to this heading"></a></h3>
+<p>Every reported <span class="math notranslate nohighlight">\(g\)</span> value seems to depend on the choice of the gauge
+origin, but there are methods to remove this dependence. The position operator
+<span class="math notranslate nohighlight">\(\hat{\mathbf{r}}\)</span> in Eq. <a class="reference internal" href="#equation-g-gc">(5)</a> and the angular momentum
+<span class="math notranslate nohighlight">\(\hat{\mathbf{l}}\)</span>, implicit in the response density of Eq.
+<a class="reference internal" href="#equation-g-ozsoc">(6)</a>, refer to the origin of the coordinate system. The computed
+tensor therefore depends on where that origin sits. This dependence disappears
+only in the basis-set limit, which no practical calculation reaches.</p>
+<ul class="simple">
+<li><p>Gauge-including atomic orbitals (GIAOs) remove the artefact rigorously, at
+extra computational cost <a class="reference internal" href="references.html#ditchfield1974" id="id18"><span>[Ditchfield1974]</span></a>.</p></li>
+<li><p>Placing the origin at the centre of electronic charge (CoEC) keeps results
+comparable while introducing an error well below those of the functional,
+the basis set or the molecular model, because the residual gauge error in
+EPR is small <a class="reference internal" href="references.html#neese2009" id="id19"><span>[Neese2009]</span></a>.</p></li>
+</ul>
+<p>Two double-zeta basis sets are common for these calculations. The cc-pVDZ set
+belongs to Dunning’s family of correlation-consistent basis sets
+<a class="reference internal" href="references.html#dunning1989" id="id20"><span>[Dunning1989]</span></a>. EPR-II adds a single set of polarization functions and an
+enhanced s part, optimized for hyperfine couplings with DFT and particularly
+B3LYP <a class="reference internal" href="references.html#barone2002" id="id21"><span>[Barone2002]</span></a>.</p>
+<div class="admonition-in-eproducer admonition">
+<p class="admonition-title">In EPRoducer</p>
+<p>GIAOs remain computationally affordable for the molecules that EPRoducer
+targets, so <a class="reference internal" href="../modules/eproducer.html#doc-gval-workflow"><span class="std std-ref">gval_workflow</span></a> computes the
+<span class="math notranslate nohighlight">\(g\)</span> tensor with GIAOs and B3LYP/EPR-II by default (flag <code class="code docutils literal notranslate"><span class="pre">-x</span></code>
+to change the functional and basis set). The principal values are read
+from the ORCA output with <a class="reference internal" href="../modules/eproducer.html#eproducer.postpro.extract_gvals" title="eproducer.postpro.extract_gvals"><code class="xref py py-func docutils literal notranslate"><span class="pre">eproducer.postpro.extract_gvals()</span></code></a>.</p>
+</div>
+</section>
+</section>
+<section id="the-hyperfine-coupling">
+<span id="hyperfine"></span><h2>The hyperfine coupling<a class="headerlink" href="#the-hyperfine-coupling" title="Link to this heading"></a></h2>
+<p>The hyperfine tensor of nucleus <span class="math notranslate nohighlight">\(A\)</span> consists of three parts, the Fermi
+contact term (c), the spin-dipolar term (d) and the spin-orbit correction (SO),
+such that <span class="math notranslate nohighlight">\(\mathbf{A}^A = \mathbf{A}^{A;\mathrm{c}} +
+\mathbf{A}^{A;\mathrm{d}} + \mathbf{A}^{A;\mathrm{SO}}\)</span> <a class="reference internal" href="references.html#neese2009" id="id22"><span>[Neese2009]</span></a>
+<a class="reference internal" href="references.html#neese2011" id="id23"><span>[Neese2011]</span></a>. All three share the prefactor <span class="math notranslate nohighlight">\(P_A =
+g_\mathrm{e}\,g_\mathrm{N}^A\,\mu_\mathrm{B}\,\mu_\mathrm{N}\)</span>.</p>
+<p><strong>Fermi contact term.</strong> It is isotropic,</p>
+<div class="math notranslate nohighlight" id="equation-fermi-contact">
+<span class="eqno">(7)<a class="headerlink" href="#equation-fermi-contact" title="Link to this equation"></a></span>\[A^{A;\mathrm{c}}_{kl} = \delta_{kl}\,\frac{8\pi}{3}\,\frac{P_A}{2S}\,
+\rho^{\uparrow-\downarrow}(\mathbf{R}_A) ,\]</div>
+<p>and depends only on the spin density at the position of the nucleus,</p>
+<div class="math notranslate nohighlight">
+\[\rho^{\uparrow-\downarrow}(\mathbf{R}_A) = \sum_{\mu\nu} P^{\uparrow-\downarrow}_{\mu\nu}\,
+\varphi_\mu(\mathbf{R}_A)\,\varphi_\nu(\mathbf{R}_A) .\]</div>
+<p>Since only s-type functions remain finite at a nucleus, this term probes the s
+character of the spin density, including the spin polarization of the core
+shells. That sensitivity to a single point explains why the isotropic coupling,
+and not the anisotropic part, drives the basis-set requirements (see
+<a class="reference internal" href="#epr-practical"><span class="std std-ref">Practical recommendations</span></a>).</p>
+<p><strong>Spin-dipolar term.</strong> It describes the through-space dipolar interaction
+between the electron spin and the magnetic moment of the nucleus,</p>
+<div class="math notranslate nohighlight" id="equation-spin-dipolar">
+<span class="eqno">(8)<a class="headerlink" href="#equation-spin-dipolar" title="Link to this equation"></a></span>\[A^{A;\mathrm{d}}_{kl} = \frac{P_A}{2S} \sum_{\mu\nu} P^{\uparrow-\downarrow}_{\mu\nu}
+\left\langle \varphi_\mu \left| r_A^{-5}
+\left( r_A^2\,\delta_{kl} - 3\,r_{A,k}\,r_{A,l} \right)
+\right| \varphi_\nu \right\rangle .\]</div>
+<p>Since the operator in this equation has zero trace, this term contributes
+nothing to the isotropic coupling and alone forms the anisotropic part of the
+tensor. Its integrand decays as <span class="math notranslate nohighlight">\(r_A^{-3}\)</span>. The term therefore samples
+the spin density in the vicinity of nucleus <span class="math notranslate nohighlight">\(A\)</span> and reports on its shape.
+The same integrals, contracted with the total electron density instead of the
+spin density, give the electric field gradient at the nucleus <a class="reference internal" href="references.html#neese2009" id="id24"><span>[Neese2009]</span></a>.</p>
+<p><strong>Spin-orbit correction.</strong> The Fermi contact and the spin-dipolar terms are
+both expectation values over the unperturbed spin density, whereas the
+spin-orbit correction is a response property,</p>
+<div class="math notranslate nohighlight" id="equation-hfc-so">
+<span class="eqno">(9)<a class="headerlink" href="#equation-hfc-so" title="Link to this equation"></a></span>\[A^{A;\mathrm{SO}}_{kl} = -\frac{P_A}{S} \sum_{\mu\nu}
+\frac{\partial P^{\uparrow-\downarrow}_{\mu\nu}}{\partial \hat{I}^{(A)}_k}
+\langle \varphi_\mu | \hat{z}^{\mathrm{SOMF}}_l | \varphi_\nu \rangle ,\]</div>
+<p>in which <span class="math notranslate nohighlight">\(\partial P^{\uparrow-\downarrow}_{\mu\nu}/\partial
+\hat{I}^{(A)}_k\)</span> is the response of the spin-density matrix to component
+<span class="math notranslate nohighlight">\(k\)</span> of the nuclear spin of <span class="math notranslate nohighlight">\(A\)</span>. The perturbing operator is now the
+nuclear-orbit interaction, the coupling between the magnetic moment of the
+nucleus and the orbital angular momentum of the electrons around it, which
+decays as <span class="math notranslate nohighlight">\(r_A^{-3}\)</span> <a class="reference internal" href="references.html#neese2009" id="id25"><span>[Neese2009]</span></a>. The term is thus the hyperfine
+analogue of <span class="math notranslate nohighlight">\(\Delta g^{\mathrm{OZ/SOC}}\)</span>, with the nuclear moment in
+place of the external field. It requires its own set of coupled-perturbed
+equations for every nucleus of interest, a cost that restricts it in practice
+to a few selected heavier nuclei. For light nuclei the correction is usually
+negligible <a class="reference internal" href="references.html#neese2009" id="id26"><span>[Neese2009]</span></a>, which simplifies the treatment of organic radicals,
+since they contain mainly H, C, N and O.</p>
+</section>
+<section id="the-quadrupole-coupling">
+<span id="quadrupole"></span><h2>The quadrupole coupling<a class="headerlink" href="#the-quadrupole-coupling" title="Link to this heading"></a></h2>
+<p>The quadrupole coupling follows from the electric field gradient (EFG) that the
+electrons create at a nucleus with <span class="math notranslate nohighlight">\(I \geq 1\)</span> (nitrogen, for example), and
+it is the only spin-Hamiltonian parameter that depends on the total electron
+density rather than on the spin density <a class="reference internal" href="references.html#neese2009" id="id27"><span>[Neese2009]</span></a>. The EFG tensor at nucleus
+<span class="math notranslate nohighlight">\(A\)</span> uses the same integrals as the spin-dipolar term of Eq.
+<a class="reference internal" href="#equation-spin-dipolar">(8)</a>, but contracts them with the total density matrix,</p>
+<div class="math notranslate nohighlight" id="equation-efg">
+<span class="eqno">(10)<a class="headerlink" href="#equation-efg" title="Link to this equation"></a></span>\[V^{(A)}_{kl} = \sum_{\mu\nu} P_{\mu\nu}
+\left\langle \varphi_\mu \left| r_A^{-5}
+\left( r_A^2\,\delta_{kl} - 3\,r_{A,k}\,r_{A,l} \right)
+\right| \varphi_\nu \right\rangle .\]</div>
+<p>The numerically largest eigenvalue of this tensor, <span class="math notranslate nohighlight">\(V_{\mathrm{max}}\)</span>,
+defines the field gradient <span class="math notranslate nohighlight">\(q = V_{\mathrm{max}}\)</span> and, together with the
+quadrupole moment <span class="math notranslate nohighlight">\(Q\)</span> of the nucleus, the quadrupole splitting parameter
+<span class="math notranslate nohighlight">\(e^2qQ\)</span>. In the eigensystem of the electric field gradient, the
+quadrupole term of Eq. <a class="reference internal" href="#equation-spin-hamiltonian">(1)</a> reads</p>
+<div class="math notranslate nohighlight" id="equation-quadrupole">
+<span class="eqno">(11)<a class="headerlink" href="#equation-quadrupole" title="Link to this equation"></a></span>\[\begin{split}\hat{H}_\mathrm{Q} = \hat{\mathbf{I}}^A\,\mathbf{Q}^A\,\hat{\mathbf{I}}^A
+= \frac{e^2qQ}{4I(2I-1)}\,\hat{\mathbf{I}}^A
+\begin{pmatrix}
+    -(1-\eta) &amp; 0 &amp; 0 \\
+    0 &amp; -(1+\eta) &amp; 0 \\
+    0 &amp; 0 &amp; 2
+\end{pmatrix}
+\hat{\mathbf{I}}^A ,\end{split}\]</div>
+<p>where the asymmetry parameter</p>
+<div class="math notranslate nohighlight" id="equation-eta">
+<span class="eqno">(12)<a class="headerlink" href="#equation-eta" title="Link to this equation"></a></span>\[\eta = \frac{\left| V_{\mathrm{mid}} - V_{\mathrm{min}} \right|}{\left| V_{\mathrm{max}} \right|}\]</div>
+<p>measures how far the field gradient departs from axial symmetry, with
+<span class="math notranslate nohighlight">\(V_{\mathrm{mid}}\)</span> and <span class="math notranslate nohighlight">\(V_{\mathrm{min}}\)</span> the two remaining
+eigenvalues <a class="reference internal" href="references.html#neese2009" id="id28"><span>[Neese2009]</span></a>. The factor <span class="math notranslate nohighlight">\(I(2I-1)\)</span> in Eq. <a class="reference internal" href="#equation-quadrupole">(11)</a>
+reflects that only nuclei with <span class="math notranslate nohighlight">\(I \geq 1\)</span> carry a quadrupole moment. In
+organic molecules, <sup>14</sup>N (<span class="math notranslate nohighlight">\(I = 1\)</span>) is therefore the only common
+quadrupolar nucleus, since <sup>1</sup>H has <span class="math notranslate nohighlight">\(I = 1/2\)</span> and the most
+abundant isotopes of carbon and oxygen, <sup>12</sup>C and <sup>16</sup>O, carry
+no nuclear spin.</p>
+</section>
+<section id="practical-recommendations">
+<span id="epr-practical"></span><h2>Practical recommendations<a class="headerlink" href="#practical-recommendations" title="Link to this heading"></a></h2>
+<p>Predicting the parameters of Eq. <a class="reference internal" href="#equation-spin-hamiltonian">(1)</a> is a well-defined but
+not automatic procedure. The following recommendations come from the advice of
+Frank Neese <a class="reference internal" href="references.html#neese2009" id="id29"><span>[Neese2009]</span></a> <a class="reference internal" href="references.html#neese2011" id="id30"><span>[Neese2011]</span></a> and from our own experience with EPR
+calculations. The defaults of EPRoducer follow them.</p>
+<p><strong>Molecular model.</strong> The choice of the molecular model matters more than any
+later technical decision. A large, realistic model gives the most accurate
+parameters, yet its low symmetry and complexity can leave the computed numbers
+as opaque as fitted ones. A deliberately small model, studied systematically,
+instead reveals the structure-spectrum relationships, and it often improves the
+subsequent calculation on the large system.</p>
+<p><strong>Geometries.</strong> Optimized geometries serve better than experimental ones
+unless a strong reason argues otherwise. They are reproducible, they do not
+inherit the resolution limits of a diffraction experiment, and they place
+hydrogens far more reliably. Even good protein crystal structures carry
+bond-length uncertainties of about 0.1 Å, which quantum chemical parameter
+calculations do not tolerate. When a truncated model must respect constraints
+from its surroundings, freezing a few coordinates helps, whereas a QM/MM
+treatment of the full protein handles both the geometric constraints and the
+long-range electrostatics. Where dynamics matters, averaging over snapshots of
+a molecular dynamics trajectory yields the mean parameters and, through their
+statistics, an estimate of the inhomogeneous line width. In the same line, for
+a complete study of a molecule to compare with experiments, we recommend
+including as many metastable configurations as possible.</p>
+<p><strong>Functionals.</strong> B3LYP is the best-calibrated functional for predicting EPR
+properties, with PBE0 as a comparable alternative. BP86 is the tested
+non-hybrid option. Since it lacks Hartree-Fock exchange, it runs about an order
+of magnitude faster, which pays off during geometry optimization. Tuning the
+fraction of Hartree-Fock exchange to match an experiment does not justify the
+computer time, because the optimal fraction varies from system to system and
+from property to property. Such a fit consequently adds no physical insight.</p>
+<p><strong>Basis sets.</strong> Double-<span class="math notranslate nohighlight">\(\zeta\)</span> basis sets with polarization functions
+(SVP, 6-31G*) are the minimum for structures, and polarized triple-<span class="math notranslate nohighlight">\(\zeta\)</span>
+sets (TZVP or cc-pVTZ) come close to the basis-set limit. Among the EPR
+parameters, only the isotropic hyperfine coupling is genuinely basis-set
+critical, because Eq. <a class="reference internal" href="#equation-fermi-contact">(7)</a> samples the spin density at the
+nucleus and therefore needs extra flexibility in the core region. EPR-II and
+EPR-III cover the first-row elements, IGLO-II and IGLO-III most of the first
+and second rows, and CP(PPP) the first-row transition metals. Beyond the first
+transition row, relativistic effects demand an all-electron treatment of
+hyperfine and quadrupole couplings.</p>
+<p><strong>Expected accuracy.</strong> Computed parameters and measured spectra rarely match
+one to one, because both carry errors. The calculations rest on the
+approximations of this page. One of the largest errors falls on the largest
+contribution to the <span class="math notranslate nohighlight">\(g\)</span> values, <span class="math notranslate nohighlight">\(\Delta g^{\mathrm{OZ/SOC}}\)</span>.
+Without Hartree-Fock exchange, this term reduces to a sum over pairs of
+occupied orbitals <span class="math notranslate nohighlight">\(i\)</span> and virtual orbitals <span class="math notranslate nohighlight">\(a\)</span> (see
+<a class="reference internal" href="#linear-response"><span class="std std-ref">Linear response theory</span></a>), in which every term is <span class="math notranslate nohighlight">\(\propto
+1/(\varepsilon_a - \varepsilon_i)\)</span>, with <span class="math notranslate nohighlight">\(\varepsilon\)</span> the orbital
+energies. Hybrid functionals such as B3LYP couple the pairs but keep this
+dependence. A small gap between the frontier orbitals therefore makes the term
+large, and with it any error of the functional in the orbital energies. The
+experiments add their own uncertainties. Deviations of 10–20% between computed
+and measured parameters are acceptable when fitting spectra <a class="reference internal" href="references.html#neese2011" id="id31"><span>[Neese2011]</span></a>. For
+the <span class="math notranslate nohighlight">\(g\)</span> tensor, this tolerance refers to the shift
+<span class="math notranslate nohighlight">\(\Delta\mathbf{g}\)</span>, since <span class="math notranslate nohighlight">\(g\)</span> itself never strays far from
+<span class="math notranslate nohighlight">\(g_\mathrm{e}\)</span>.</p>
+<p><strong>Principal values.</strong> We report the three principal values of the <span class="math notranslate nohighlight">\(g\)</span>
+tensor rather than its nine components, which has two consequences. First,
+since the principal values carry no natural order, we sort them by convention
+as <span class="math notranslate nohighlight">\(g_1 &gt; g_2 &gt; g_3\)</span>, also written <span class="math notranslate nohighlight">\(g_x &gt; g_y &gt; g_z\)</span>. Second,
+unlike the tensor components, they do not depend on the orientation of the
+molecule, although they still carry the gauge-origin dependence discussed in
+<a class="reference internal" href="#gauge-origin"><span class="std std-ref">Gauge origin</span></a>.</p>
+<p><strong>Orientations.</strong> The simulated spectra assume that the molecules take every
+orientation with equal probability. If, for example, more molecules than
+average point one of their principal axes along the magnetic field, the
+feature of the spectrum at the corresponding <span class="math notranslate nohighlight">\(g\)</span> value gains intensity.</p>
+<p>The next page explains how to compute spectra from these parameters and how
+the spectra respond when the parameters vary.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Theory and methods" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="numerical_spectra.html" class="btn btn-neutral float-right" title="Numerical EPR spectra" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Daniel Sucerquia.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

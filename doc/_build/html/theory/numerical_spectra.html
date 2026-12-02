@@ -1,0 +1,392 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numerical EPR spectra &mdash; EPRoducer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=32ed3f93" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Decomposing EPR spectra with EPRoducer" href="eproducer_method.html" />
+    <link rel="prev" title="EPR parameters from first principles" href="epr_parameters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Theory and methods</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html">EPR parameters from first principles</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Numerical EPR spectra</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#liquids-and-solids">Liquids and solids</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resonance-fields-and-intensities">Resonance fields and intensities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#line-broadening-and-detection">Line broadening and detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reading-the-g-anisotropy-from-powder-spectra">Reading the g anisotropy from powder spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eproducer_method.html">Decomposing EPR spectra with EPRoducer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">Beyond the candidates: machine learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/eproducer.html">eproducer package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorials.html">Tutorials</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">EPRoducer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Theory and methods</a></li>
+      <li class="breadcrumb-item active">Numerical EPR spectra</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/theory/numerical_spectra.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="numerical-epr-spectra">
+<span id="numerical-spectra"></span><h1>Numerical EPR spectra<a class="headerlink" href="#numerical-epr-spectra" title="Link to this heading"></a></h1>
+<p>A simulation turns the parameters of the <a class="reference internal" href="epr_parameters.html#epr-parameters"><span class="std std-ref">spin Hamiltonian</span></a> back into an observable in two stages. It first locates every
+resonance and assigns it an intensity and a width. It then lays a line shape
+over each resonance and sums the result. EPRoducer uses the MATLAB package
+<a class="reference external" href="https://www.easyspin.org/">EasySpin</a> <a class="reference internal" href="references.html#stoll2006" id="id1"><span>[Stoll2006]</span></a>, which implements both
+steps of the reconstruction.</p>
+<section id="liquids-and-solids">
+<h2>Liquids and solids<a class="headerlink" href="#liquids-and-solids" title="Link to this heading"></a></h2>
+<p>EasySpin computes spectra in two different ways, depending on whether the
+radicals tumble freely in a liquid or stay fixed in a solid <a class="reference internal" href="references.html#stoll2006" id="id2"><span>[Stoll2006]</span></a>.</p>
+<ul class="simple">
+<li><p><strong>Liquids.</strong> In a liquid of low viscosity, fast rotation averages out the
+anisotropic parts of <span class="math notranslate nohighlight">\(\mathbf{g}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{A}^A\)</span>, leaving
+only their isotropic values. For <span class="math notranslate nohighlight">\(S = 1/2\)</span>, the resonance condition
+then reduces to <span class="math notranslate nohighlight">\(h\nu = g\mu_\mathrm{B} B\)</span>, where <span class="math notranslate nohighlight">\(\nu\)</span> is the
+microwave frequency and <span class="math notranslate nohighlight">\(B = |\mathbf{B}|\)</span> the magnitude of the field.
+The hyperfine coupling to <span class="math notranslate nohighlight">\(n\)</span> equivalent nuclei of spin <span class="math notranslate nohighlight">\(I\)</span>
+splits the line into <span class="math notranslate nohighlight">\(2nI+1\)</span> components <a class="reference internal" href="references.html#atherton1993" id="id3"><span>[Atherton1993]</span></a>. Analytical
+expressions for the energy levels then give every resonance field directly,
+while the residual anisotropy only modulates the line widths through the
+rotational correlation time <a class="reference internal" href="references.html#freed1963" id="id4"><span>[Freed1963]</span></a> <a class="reference internal" href="references.html#stoll2006" id="id5"><span>[Stoll2006]</span></a>.</p></li>
+<li><p><strong>Solids.</strong> In a solid, every radical keeps its orientation, the full tensors
+of the <a class="reference internal" href="epr_parameters.html#epr-parameters"><span class="std std-ref">spin Hamiltonian</span></a> enter the calculation, and
+the spectrum becomes
+a superposition over all orientations, each of which requires a numerical
+diagonalization of the spin Hamiltonian. This solid-state route is exact for
+any magnitude of the hyperfine coupling, but far slower <a class="reference internal" href="references.html#stoll2006" id="id6"><span>[Stoll2006]</span></a>.</p></li>
+</ul>
+<p>The samples that motivate EPRoducer are polymers and tissues broken with
+mechanical stress at low temperature. Their radicals cannot rotate freely, and
+EPRoducer therefore simulates all spectra with the solid-state method
+(EasySpin’s <code class="code docutils literal notranslate"><span class="pre">pepper</span></code>). The rest of this page describes this case.</p>
+</section>
+<section id="resonance-fields-and-intensities">
+<span id="resonance-fields"></span><h2>Resonance fields and intensities<a class="headerlink" href="#resonance-fields-and-intensities" title="Link to this heading"></a></h2>
+<p>EasySpin builds a solid-state spectrum in three steps. It finds the fields at
+which each orientation of the radical absorbs, it weights each of these
+resonances by an intensity, and it averages the result over all orientations.
+Stoll and Schweiger describe each step in detail <a class="reference internal" href="references.html#stoll2006" id="id7"><span>[Stoll2006]</span></a>, and Stoll gives
+an accessible overview of the whole procedure <a class="reference internal" href="references.html#stoll2015" id="id8"><span>[Stoll2015]</span></a>. Here, we summarize
+only the main ideas.</p>
+<section id="id9">
+<h3>Resonance fields<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>The resonance fields follow from the energy levels of the spin Hamiltonian as a
+function of the field. For a field of fixed direction <span class="math notranslate nohighlight">\(\mathbf{n} =
+\mathbf{B}/B\)</span>, the spin Hamiltonian splits into a field-independent part
+<span class="math notranslate nohighlight">\(\hat{H}_0\)</span>, which contains the hyperfine and quadrupole terms, and a
+part linear in <span class="math notranslate nohighlight">\(B\)</span>, <span class="math notranslate nohighlight">\(\hat{H}_{\mathrm{SH}}(B) = \hat{H}_0 +
+B\,\hat{H}_1\)</span>, where</p>
+<div class="math notranslate nohighlight">
+\[\hat{H}_1 = \mu_\mathrm{B}\,\mathbf{n}\,\mathbf{g}\,\hat{\mathbf{S}}
++ \mu_\mathrm{N} \sum_A \mathbf{n}\,\mathbf{g}_\mathrm{N}^A\,\hat{\mathbf{I}}^A\]</div>
+<p>collects the Zeeman terms. A transition between two eigenstates
+<span class="math notranslate nohighlight">\(|\varphi_u\rangle\)</span> and <span class="math notranslate nohighlight">\(|\varphi_v\rangle\)</span> absorbs when its energy
+<span class="math notranslate nohighlight">\(E_v - E_u\)</span> matches the microwave quantum <span class="math notranslate nohighlight">\(h\nu\)</span>. In a field-swept
+experiment, this condition defines the resonance fields only implicitly, which
+allows a pair of states to have no resonance field, one, or several. For the
+latter case, EasySpin maps the energy levels over the whole field range of the
+experiment. It diagonalizes <span class="math notranslate nohighlight">\(\hat{H}_{\mathrm{SH}}\)</span> at a few fields and
+obtains the slope of each level from the Hellmann-Feynman theorem,</p>
+<div class="math notranslate nohighlight" id="equation-hellmann-feynman">
+<span class="eqno">(1)<a class="headerlink" href="#equation-hellmann-feynman" title="Link to this equation"></a></span>\[\frac{\partial E_u}{\partial B}
+= \left\langle \varphi_u \left| \frac{\partial \hat{H}_{\mathrm{SH}}}{\partial B} \right| \varphi_u \right\rangle
+= \langle \varphi_u | \hat{H}_1 | \varphi_u \rangle ,\]</div>
+<p>which states that the slope of a level equals the expectation value of the
+Zeeman part of the Hamiltonian in that state. With energies and slopes at both
+ends of a field interval, a cubic polynomial describes each level inside it.
+EasySpin halves every interval in which this polynomial disagrees with an exact
+diagonalization at the centre. As a result, the intervals concentrate where
+levels approach each other. The roots of the final polynomials then give all
+resonance fields in the range <a class="reference internal" href="references.html#stoll2003" id="id10"><span>[Stoll2003]</span></a>.</p>
+</section>
+<section id="intensities">
+<h3>Intensities<a class="headerlink" href="#intensities" title="Link to this heading"></a></h3>
+<p>Three factors set the intensity of each resonance <a class="reference internal" href="references.html#stoll2006" id="id11"><span>[Stoll2006]</span></a>:</p>
+<ol class="arabic">
+<li><p>The <strong>transition rate</strong> measures how strongly the microwave field couples
+the two states, and it depends on the orientation of that field.</p></li>
+<li><p>The <strong>polarization factor</strong> is the population difference between the two
+states, which EasySpin takes from the exact Boltzmann distribution rather
+than from its high-temperature limit. That distinction matters below about
+10 K or above 95 GHz, and thus in G-band experiments.</p></li>
+<li><p>The <strong>frequency-to-field conversion factor</strong>,</p>
+<div class="math notranslate nohighlight" id="equation-freq-to-field">
+<span class="eqno">(2)<a class="headerlink" href="#equation-freq-to-field" title="Link to this equation"></a></span>\[c_{uv} = \left| \frac{\partial \Delta E_{uv}}{\partial B} \right|^{-1}
+= \frac{1}{\left| \langle \varphi_v | \hat{H}_1 | \varphi_v \rangle
+                 - \langle \varphi_u | \hat{H}_1 | \varphi_u \rangle \right|} ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Delta E_{uv} = E_v - E_u\)</span> is the transition energy. It
+converts a line from the frequency axis to the field axis that the
+experiment sweeps. A transition whose energy changes slowly with the field
+stays close to resonance over a wider field interval, and its line
+consequently spreads over more millitesla. The second equality follows
+directly from Eq. <a class="reference internal" href="#equation-hellmann-feynman">(1)</a>, and for <span class="math notranslate nohighlight">\(S = 1/2\)</span> the factor
+reduces to the <span class="math notranslate nohighlight">\(1/g\)</span> intensity factor of field-swept powder spectra
+<a class="reference internal" href="references.html#aasa1975" id="id12"><span>[Aasa1975]</span></a>.</p>
+</li>
+</ol>
+</section>
+<section id="powder-average">
+<h3>Powder average<a class="headerlink" href="#powder-average" title="Link to this heading"></a></h3>
+<p>The powder average sums the contributions of all orientations, and EasySpin
+performs it on a grid of field directions. It restricts the grid to the part of
+the unit sphere that the symmetry of the spin Hamiltonian leaves unique, such
+as one octant for an orthorhombic <span class="math notranslate nohighlight">\(S = 1/2\)</span> system, and covers that
+region with a triangular grid of orientations, the knots <a class="reference internal" href="references.html#stoll2006" id="id13"><span>[Stoll2006]</span></a>
+<a class="reference internal" href="references.html#ponti1999" id="id14"><span>[Ponti1999]</span></a>. It computes resonance fields, intensities and widths at the knots
+and interpolates them with splines onto a grid ten to a hundred times finer.</p>
+<p>Two geometric constructions then turn these values into a spectrum. The Voronoi
+cell of a knot is the region of the sphere closer to that knot than to any
+other <a class="reference internal" href="references.html#voronoi1908" id="id15"><span>[Voronoi1908]</span></a>, and its area measures the fraction of radicals that the
+knot represents. A sum of the lines of all knots, weighted by these areas,
+gives the simplest powder spectrum, but it leaves ripples, the so-called
+simulation noise, wherever the grid is too coarse. EasySpin avoids that noise
+with the Delaunay triangulation, the geometric counterpart of the Voronoi
+cells, which joins neighbouring knots into small spherical triangles
+<a class="reference internal" href="references.html#aurenhammer1991" id="id16"><span>[Aurenhammer1991]</span></a>. Within one triangle, the resonance field varies almost
+linearly with the orientation. All orientations inside it therefore produce an
+analytically known triangular subspectrum, whose area grows with the area of
+the triangle and with the mean intensity at its corners <a class="reference internal" href="references.html#alderman1986" id="id17"><span>[Alderman1986]</span></a>.
+EasySpin approximates each broadened subspectrum by a single Gaussian, centred
+at the mean of the three corner fields, with the width</p>
+<div class="math notranslate nohighlight" id="equation-projection-width">
+<span class="eqno">(3)<a class="headerlink" href="#equation-projection-width" title="Link to this equation"></a></span>\[\tilde{\Gamma} = \Gamma_{\mathrm{tot}}
+\left( 1 + \frac{0.154}{\Gamma_{\mathrm{rel}}^2} \right) ,
+\qquad \Gamma_{\mathrm{rel}} = \frac{\Gamma_{\mathrm{tot}}}{\Delta B} ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Gamma_{\mathrm{tot}}\)</span> is the total line width (see
+<a class="reference internal" href="#line-broadening"><span class="std std-ref">Line broadening and detection</span></a>) and <span class="math notranslate nohighlight">\(\Delta B\)</span> the field range that the corners
+of the triangle span. A triangle whose field range is much narrower than the
+line (<span class="math notranslate nohighlight">\(\Gamma_{\mathrm{rel}} \gg 1\)</span>) therefore contributes a Gaussian of
+the plain line width, whereas a wide triangle broadens its Gaussian to cover
+its field range. The relative broadening <span class="math notranslate nohighlight">\(\Gamma_{\mathrm{rel}}\)</span> thus
+also measures the quality of the grid <a class="reference internal" href="references.html#stoll2006" id="id18"><span>[Stoll2006]</span></a>:</p>
+<ul class="simple">
+<li><p>smallest <span class="math notranslate nohighlight">\(\Gamma_{\mathrm{rel}} &lt; 0.5\)</span>: the spectrum shows simulation
+noise,</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Gamma_{\mathrm{rel}} \approx 1\)</span>: smooth spectrum,</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Gamma_{\mathrm{rel}} &gt; 2\)</span>: needlessly fine grid.</p></li>
+</ul>
+</section>
+</section>
+<section id="line-broadening-and-detection">
+<span id="line-broadening"></span><h2>Line broadening and detection<a class="headerlink" href="#line-broadening-and-detection" title="Link to this heading"></a></h2>
+<p>Each resonance line has a finite width, which EasySpin builds from the
+broadening mechanisms of the sample <a class="reference internal" href="references.html#stoll2006" id="id19"><span>[Stoll2006]</span></a>. Unresolved hyperfine
+couplings to the many surrounding nuclei and weak interactions between distant
+paramagnetic centres enter as a residual width <span class="math notranslate nohighlight">\(\Gamma_{\mathrm{res}}\)</span>.
+In addition, small differences in the local environment, the so-called
+strains, give each radical slightly different magnetic parameters. A narrow
+Gaussian distribution of a parameter <span class="math notranslate nohighlight">\(p\)</span> with standard deviation
+<span class="math notranslate nohighlight">\(\sigma_p\)</span> adds the width <span class="math notranslate nohighlight">\(\Gamma_p = \sigma_p\,|\partial \Delta
+E_{uv}/\partial p|\)</span>, the spread of the parameter times the sensitivity of the
+transition energy to it <a class="reference internal" href="references.html#hagen1985" id="id20"><span>[Hagen1985]</span></a>. Independent contributions add in
+quadrature,</p>
+<div class="math notranslate nohighlight" id="equation-width-sum">
+<span class="eqno">(4)<a class="headerlink" href="#equation-width-sum" title="Link to this equation"></a></span>\[\Gamma_{\mathrm{tot}}^2 = \Gamma_{\mathrm{res}}^2 + \sum_p \Gamma_p^2 ,\]</div>
+<p>so the largest contribution dominates the total width. EasySpin can apply one
+width to all lines and orientations or broaden each line according to its
+orientation, and the first option suits <span class="math notranslate nohighlight">\(S = 1/2\)</span> systems with small
+<span class="math notranslate nohighlight">\(g\)</span> anisotropy, which is precisely the case of organic radicals
+<a class="reference internal" href="references.html#stoll2006" id="id21"><span>[Stoll2006]</span></a>. The line shape can be a Gaussian, a Lorentzian or their
+convolution, the Voigt profile <a class="reference internal" href="references.html#stoll2006" id="id22"><span>[Stoll2006]</span></a>.</p>
+<p>The last step adapts the simulated absorption spectrum to the way a
+continuous-wave spectrometer detects it. The spectrometer modulates the field
+and records a harmonic of the absorption, in practice mostly the first
+harmonic, which approximates the first derivative <a class="reference internal" href="references.html#atherton1993" id="id23"><span>[Atherton1993]</span></a>. EasySpin
+either differentiates the absorption spectrum or applies pseudo-modulation,
+which also reproduces the broadening that a finite modulation amplitude causes
+<a class="reference internal" href="references.html#stoll2006" id="id24"><span>[Stoll2006]</span></a>.</p>
+<div class="admonition-in-eproducer admonition">
+<p class="admonition-title">In EPRoducer</p>
+<p><a class="reference internal" href="../modules/eproducer.html#doc-extract-eprspec"><span class="std std-ref">extract_EPRspec</span></a> (parameters from an ORCA
+output) and <a class="reference internal" href="../modules/eproducer.html#doc-spectrum-from-gval"><span class="std std-ref">spectrum_from_gval</span></a> (parameters
+given by hand) write the EasySpin input and call <code class="code docutils literal notranslate"><span class="pre">pepper</span></code>. Their
+flags map onto the quantities of this page:</p>
+<ul class="simple">
+<li><p><code class="code docutils literal notranslate"><span class="pre">-m</span></code>: microwave frequency <span class="math notranslate nohighlight">\(\nu\)</span> in GHz (179.813 GHz by
+default, i.e. G-band).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-e</span></code>: experimental spectrum, whose field values set the field range
+of the simulation; <code class="code docutils literal notranslate"><span class="pre">-n</span></code> sets the number of points (401 by default).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-l</span></code>: peak-to-peak line width <span class="math notranslate nohighlight">\(\Gamma_{\mathrm{tot}}\)</span> in mT,
+shared by all lines and orientations (1 mT by default).</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-t</span></code>: harmonic, 0 for the absorption (default), 1 for the first
+derivative and 2 for the second derivative.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-a</span></code>: modulation amplitude in mT, which activates
+pseudo-modulation.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-f</span></code> (extract_EPRspec): keep the hyperfine couplings of the ORCA
+output. Without it, only the <span class="math notranslate nohighlight">\(g\)</span> tensor enters the simulation.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">-d</span></code> (extract_EPRspec): add a constant shift to the three principal
+<span class="math notranslate nohighlight">\(g\)</span> values, e.g. to test effects that the DFT calculation does not
+include.</p></li>
+</ul>
+</div>
+</section>
+<section id="reading-the-g-anisotropy-from-powder-spectra">
+<span id="g-anisotropy"></span><h2>Reading the g anisotropy from powder spectra<a class="headerlink" href="#reading-the-g-anisotropy-from-powder-spectra" title="Link to this heading"></a></h2>
+<p>A simple heuristic argument, which requires no simulation, already reads the
+three principal values of <span class="math notranslate nohighlight">\(\mathbf{g}\)</span> from a powder spectrum, because
+each of them leaves a distinct mark on its shape. A radical with principal
+values <span class="math notranslate nohighlight">\(g_1 &gt; g_2 &gt; g_3\)</span> resonates, for every orientation, at a field
+between the extremes <span class="math notranslate nohighlight">\(B_i = h\nu/(g_i\mu_\mathrm{B})\)</span>, with <span class="math notranslate nohighlight">\(i = 1,
+2, 3\)</span>.</p>
+<ul class="simple">
+<li><p>The largest <span class="math notranslate nohighlight">\(g\)</span> value sets the low-field end of the powder spectrum
+and the smallest one its high-field end. Since only one orientation reaches
+each extreme, the absorption spectrum ends there in a step.</p></li>
+<li><p>The middle value, in contrast, belongs to a whole family of orientations,
+which pile up at <span class="math notranslate nohighlight">\(B_2\)</span> and produce the maximum of the spectrum
+<a class="reference internal" href="references.html#atherton1993" id="id25"><span>[Atherton1993]</span></a>.</p></li>
+</ul>
+<p>The resonance condition alone fixes the positions of the two shoulders relative
+to that maximum,</p>
+<div class="math notranslate nohighlight" id="equation-g-shoulders">
+<span class="eqno">(5)<a class="headerlink" href="#equation-g-shoulders" title="Link to this equation"></a></span>\[B_2 - B_1 = B_2\,\frac{g_1 - g_2}{g_1} ,
+\qquad
+B_3 - B_2 = B_2\,\frac{g_2 - g_3}{g_3} ,\]</div>
+<p>which makes the left shoulder depend only on the difference between the largest
+and the middle <span class="math notranslate nohighlight">\(g\)</span> value, and the right shoulder only on the difference
+between the middle and the smallest one.</p>
+<figure class="align-center" id="id26">
+<a class="reference internal image-reference" href="../_images/gval_differences.png"><img alt="../_images/gval_differences.png" src="../_images/gval_differences.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Effect of the <span class="math notranslate nohighlight">\(g\)</span> anisotropy on powder EPR spectra. Simulated
+absorption spectra of an immobilized <span class="math notranslate nohighlight">\(S = 1/2\)</span> radical with principal
+values <span class="math notranslate nohighlight">\(\mathbf{g} = [2.0052 + i,\ 2.0052,\ 2.0052 - j]\)</span>. The columns
+vary <span class="math notranslate nohighlight">\(i\)</span>, the difference between the largest and the middle
+<span class="math notranslate nohighlight">\(g\)</span> value, and the rows vary <span class="math notranslate nohighlight">\(j\)</span>, the difference between the
+middle and the smallest one, both from 0 to 0.0088. The maximum stays at
+the resonance field of the middle value, while <span class="math notranslate nohighlight">\(i\)</span> sets the position
+of the left (low-field) shoulder and <span class="math notranslate nohighlight">\(j\)</span> that of the right
+(high-field) shoulder.</span><a class="headerlink" href="#id26" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The figure illustrates this separation with simulated spectra in which
+<span class="math notranslate nohighlight">\(g_2 = 2.0052\)</span> stays fixed while <span class="math notranslate nohighlight">\(g_1 = g_2 + i\)</span> and <span class="math notranslate nohighlight">\(g_3 =
+g_2 - j\)</span> vary independently. A larger <span class="math notranslate nohighlight">\(i\)</span> moves the left shoulder away
+from the maximum and leaves the right one in place, whereas a larger <span class="math notranslate nohighlight">\(j\)</span>
+does the opposite. Near 6.4 T, the field range of the figure (G-band), a
+difference of 0.0088 already displaces a shoulder by about 28 mT. The
+shoulders also change their height. The closer an extreme value lies to the
+middle one, the narrower the field range over which its orientations spread
+and the higher its shoulder rises, until the shoulder merges into the maximum
+once both values coincide and the spectrum becomes axial. A fit of a powder
+spectrum therefore determines the two differences <span class="math notranslate nohighlight">\(g_1 - g_2\)</span> and
+<span class="math notranslate nohighlight">\(g_2 - g_3\)</span> independently from the two shoulders, while the position of
+the maximum fixes <span class="math notranslate nohighlight">\(g_2\)</span> itself.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Spectra like the ones of the figure can be produced with
+<a class="reference internal" href="../modules/eproducer.html#doc-spectrum-from-gval"><span class="std std-ref">spectrum_from_gval</span></a>, e.g.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">$(</span>eproducer<span class="w"> </span>spectrum_from_gval<span class="w"> </span>-path<span class="k">)</span><span class="w"> </span>-g<span class="w"> </span><span class="s1">'[ 2.0096 2.0052 2.0030 ]'</span><span class="w"> </span>-e<span class="w"> </span>experiment.dat
+</pre></div>
+</div>
+</div>
+<p>Together, the spin-Hamiltonian parameters and the simulation settings of this
+page determine a simulated spectrum completely. The <a class="reference internal" href="eproducer_method.html"><span class="doc">decomposition of
+EPRoducer</span></a> combines spectra simulated within this
+framework.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="epr_parameters.html" class="btn btn-neutral float-left" title="EPR parameters from first principles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="eproducer_method.html" class="btn btn-neutral float-right" title="Decomposing EPR spectra with EPRoducer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Daniel Sucerquia.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

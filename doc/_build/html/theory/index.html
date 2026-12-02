@@ -1,0 +1,227 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theory and methods &mdash; EPRoducer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=32ed3f93" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="EPR parameters from first principles" href="epr_parameters.html" />
+    <link rel="prev" title="Command-line interface" href="../cli.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Theory and methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html">EPR parameters from first principles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_spectra.html">Numerical EPR spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eproducer_method.html">Decomposing EPR spectra with EPRoducer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html">Beyond the candidates: machine learning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/eproducer.html">eproducer package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorials.html">Tutorials</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">EPRoducer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Theory and methods</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/theory/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="theory-and-methods">
+<span id="theory"></span><h1>Theory and methods<a class="headerlink" href="#theory-and-methods" title="Link to this heading"></a></h1>
+<p>An EPR (electron paramagnetic resonance) spectrum detects precisely the
+unpaired electrons that every homolytic bond cleavage leaves behind. Beyond the
+mere presence of radicals, it carries a fingerprint of the chemical group that
+hosts each of them, because the resonance positions and the hyperfine pattern
+encode the magnetic environment of the unpaired electron. Reading this
+fingerprint requires two models:</p>
+<ol class="arabic simple">
+<li><p>A model that connects the spectrum to a small set of parameters, and those
+parameters to the electronic structure of a candidate radical
+(<a class="reference internal" href="epr_parameters.html"><span class="doc">EPR parameters from first principles</span></a>).</p></li>
+<li><p>A model that turns a set of parameters back into a simulated spectrum
+(<a class="reference internal" href="numerical_spectra.html"><span class="doc">Numerical EPR spectra</span></a>).</p></li>
+</ol>
+<p>EPRoducer combines both models to decompose a measured spectrum into the
+spectra of candidate radicals (<a class="reference internal" href="eproducer_method.html"><span class="doc">Decomposing EPR spectra with EPRoducer</span></a>). The radicals that one
+expects in a sample thereby become hypotheses that the spectrum can confirm or
+reject. Since EPRoducer finds only radicals that belong to its candidates,
+<a class="reference internal" href="machine_learning.html"><span class="doc">Beyond the candidates: machine learning</span></a> presents machine learning models that aim to derive the
+candidates from the spectrum itself.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="epr_parameters.html">EPR parameters from first principles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html#the-spin-hamiltonian">The spin Hamiltonian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html#linear-response-theory">Linear response theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html#the-g-tensor">The g-tensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html#the-hyperfine-coupling">The hyperfine coupling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html#the-quadrupole-coupling">The quadrupole coupling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html#practical-recommendations">Practical recommendations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="numerical_spectra.html">Numerical EPR spectra</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="numerical_spectra.html#liquids-and-solids">Liquids and solids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_spectra.html#resonance-fields-and-intensities">Resonance fields and intensities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_spectra.html#line-broadening-and-detection">Line broadening and detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_spectra.html#reading-the-g-anisotropy-from-powder-spectra">Reading the g anisotropy from powder spectra</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="eproducer_method.html">Decomposing EPR spectra with EPRoducer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="eproducer_method.html#candidate-radicals-and-their-epr-parameters">Candidate radicals and their EPR parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eproducer_method.html#simulated-spectra">Simulated spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eproducer_method.html#linear-combination-of-candidates">Linear combination of candidates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eproducer_method.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="machine_learning.html">Beyond the candidates: machine learning</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html#splitgval">SplitGval</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html#gnn-values">GNN-values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html#flow-matching-and-flowmol">Flow matching and FlowMol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="machine_learning.html#floweprmol">FlowEPRMol</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</div>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/eproducer_workflow.png"><img alt="../_images/eproducer_workflow.png" src="../_images/eproducer_workflow.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Workflow of EPRoducer. a) Each candidate radical results from removing one
+hydrogen atom from a reference molecule, here a model of the DOPA side
+chain that yields two phenoxyl radicals (R<sub>1</sub>, R<sub>2</sub>) and one
+benzylic radical (R<sub>3</sub>). b) ORCA computes the EPR parameters of
+every candidate. c) EasySpin simulates the solid-state powder spectrum of
+every candidate from these parameters. d) A non-negative linear combination
+of the simulated spectra, together with a rigid field shift
+<span class="math notranslate nohighlight">\(\delta\)</span>, fits the experimental spectrum. e) A gradual pruning
+removes the candidates whose share falls below a threshold and refits the
+remaining ones. The spectra and weights are illustrative. See
+<a class="reference internal" href="eproducer_method.html"><span class="doc">Decomposing EPR spectra with EPRoducer</span></a> for the details.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p class="rubric">In short</p>
+<ul class="simple">
+<li><p>For the organic radicals that EPRoducer targets (<span class="math notranslate nohighlight">\(S = 1/2\)</span>), the spin
+Hamiltonian reduces to the <span class="math notranslate nohighlight">\(g\)</span> tensor, the hyperfine tensors and, for
+<sup>14</sup>N, the quadrupole tensor. Linear response theory computes these
+parameters from DFT, which EPRoducer does with ORCA.</p></li>
+<li><p>EasySpin turns the parameters into powder spectra, in which the low-field
+end, the maximum and the high-field end reveal the three principal
+<span class="math notranslate nohighlight">\(g\)</span> values.</p></li>
+<li><p>Instead of adjusting the parameters of the spin Hamiltonian by trial and
+error, EPRoducer proposes candidate radicals, computes their parameters,
+simulates their spectra and decomposes the measured spectrum into a
+non-negative linear combination of them. A rigid field shift absorbs
+calibration offsets and a systematic error of the computed <span class="math notranslate nohighlight">\(g\)</span>
+values, and a gradual pruning leaves the smallest set of chemical moieties
+that explains the spectrum.</p></li>
+<li><p>Since the fit varies only the weights, every parameter keeps a structural
+origin, and the weights estimate the share of each radical among the
+paramagnetic species of the sample. The decomposition, however, can only
+find the radicals that the candidate set contains.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These pages are adapted from Chapter 3, <em>Methods for Interpreting EPR
+Spectra</em>, of the PhD thesis of Daniel Sucerquia, <em>From Stretched Bonds to
+Radicals: Simulating and Detecting Mechanochemical Bond Cleavage</em>
+(Heidelberg University). The cited works are listed in
+<a class="reference internal" href="references.html"><span class="doc">References</span></a>.</p>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../cli.html" class="btn btn-neutral float-left" title="Command-line interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="epr_parameters.html" class="btn btn-neutral float-right" title="EPR parameters from first principles" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Daniel Sucerquia.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

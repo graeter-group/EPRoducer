@@ -24,7 +24,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="eproducer.ase_utils package" href="eproducer.ase_utils.html" />
-    <link rel="prev" title="Command-line interface" href="../cli.html" /> 
+    <link rel="prev" title="References" href="../theory/references.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../about.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/index.html">Theory and methods</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">eproducer package</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#subpackages">Subpackages</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="eproducer.ase_utils.html">eproducer.ase_utils package</a></li>
@@ -174,7 +175,7 @@ important for the HFC. Indexes starting from 1.</p></li>
 <dd class="field-even"><p><ul class="simple">
 <li><p><strong>(dict) {element</strong> (<em>list of indexes} with the indexes of the H, O and N</em>)</p></li>
 <li><p><strong>atoms grouped by element, e.g. {‘H’</strong> (<em>[3, 4], ‘O’: [7]}. The indices start</em>)</p></li>
-<li><p><em>with 1.</em></p></li>
+<li><p><em>with 1. It is empty if there are no H, O or N atoms around the radicals.</em></p></li>
 </ul>
 </p>
 </dd>
@@ -1417,6 +1418,14 @@ the help messages below when they are called with <code class="code docutils lit
 <div class="line">save the field vs spectrum.</div>
 </div>
 <div class="line">-l  &lt;lwpp=1&gt; linewidth</div>
+<div class="line">-s  &lt;gStrain&gt; g-strain (EasySpin’s Sys.gStrain), i.e. FWHM of the</div>
+<div class="line-block">
+<div class="line">distribution of each g-value, in the same order as the g-values read from</div>
+<div class="line">the orca output (the same order used by -d), which is increasing. It</div>
+<div class="line">broadens each principal direction separately, e.g. ‘[0,0,0.0015]’ smooths</div>
+<div class="line">only the low-field edge (largest g-value). If not given, no g-strain is</div>
+<div class="line">applied.</div>
+</div>
 <div class="line">-m  &lt;float=179.813&gt; experimental value of the microwave frequency. The</div>
 <div class="line-block">
 <div class="line">default value corresponds to G-band experiments.</div>
@@ -1468,6 +1477,12 @@ the help messages below when they are called with <code class="code docutils lit
 <div class="line">is not given, it is generated from the g-values.</div>
 </div>
 <div class="line">-l  &lt;lwpp=1&gt; linewidth.</div>
+<div class="line">-s  &lt;gStrain&gt; g-strain (EasySpin’s Sys.gStrain), i.e. FWHM of the</div>
+<div class="line-block">
+<div class="line">distribution of each g-value, in the same order as -g. It broadens each</div>
+<div class="line">principal direction separately, e.g. ‘[0.0015,0,0]’ smooths only the</div>
+<div class="line">edge of the first g-value. If not given, no g-strain is applied.</div>
+</div>
 <div class="line">-m  &lt;float=179.813&gt; experimental value of the microwave frequency. The</div>
 <div class="line-block">
 <div class="line">default value corresponds to G-band experiments.</div>
@@ -1634,7 +1649,7 @@ the help messages below when they are called with <code class="code docutils lit
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../cli.html" class="btn btn-neutral float-left" title="Command-line interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../theory/references.html" class="btn btn-neutral float-left" title="References" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="eproducer.ase_utils.html" class="btn btn-neutral float-right" title="eproducer.ase_utils package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -31,7 +31,7 @@ def HFC_relevantA(atoms, radicals, depth=2):
     ======
     (dict) {element: list of indexes} with the indexes of the H, O and N
     atoms grouped by element, e.g. {'H': [3, 4], 'O': [7]}. The indices start
-    with 1.
+    with 1. It is empty if there are no H, O or N atoms around the radicals.
     """
     centers = np.array(radicals) - 1
     elements = np.array(atoms.get_chemical_symbols())
@@ -41,7 +41,7 @@ def HFC_relevantA(atoms, radicals, depth=2):
     for _ in range(depth):
         new_neighbors = []
         for i in centers:
-            neighbors = np.array(ana.all_bonds[0][i])
+            neighbors = np.array(ana.all_bonds[0][i], dtype=int)
             e_neighbors = elements[neighbors]
             hydrogens = e_neighbors == 'H'
             oxygens = e_neighbors == 'O'
@@ -56,12 +56,13 @@ def HFC_relevantA(atoms, radicals, depth=2):
     # Add last hydrogens
     centers = np.array([index for sublist in relevant for index in sublist])
     for i in centers:
-        neighbors = np.array(ana.all_bonds[0][i])
+        neighbors = np.array(ana.all_bonds[0][i], dtype=int)
         e_neighbors = elements[neighbors]
         hydrogens = e_neighbors == 'H'
         relevant.append(neighbors[hydrogens])
 
-    relevant = np.array([index for sublist in relevant for index in sublist])
+    relevant = np.array([index for sublist in relevant for index in sublist],
+                        dtype=int)
     relevant = np.unique(relevant)
     separated_relevant = {}
     for i, element  in enumerate(elements[relevant]):

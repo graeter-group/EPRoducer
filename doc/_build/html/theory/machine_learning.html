@@ -1,0 +1,314 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the candidates: machine learning &mdash; EPRoducer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=32ed3f93" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Decomposing EPR spectra with EPRoducer" href="eproducer_method.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line interface</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Theory and methods</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="epr_parameters.html">EPR parameters from first principles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="numerical_spectra.html">Numerical EPR spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eproducer_method.html">Decomposing EPR spectra with EPRoducer</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Beyond the candidates: machine learning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#splitgval">SplitGval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gnn-values">GNN-values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flow-matching-and-flowmol">Flow matching and FlowMol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#floweprmol">FlowEPRMol</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/eproducer.html">eproducer package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/tutorials.html">Tutorials</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">EPRoducer</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Theory and methods</a></li>
+      <li class="breadcrumb-item active">Beyond the candidates: machine learning</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/theory/machine_learning.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="beyond-the-candidates-machine-learning">
+<span id="machine-learning"></span><h1>Beyond the candidates: machine learning<a class="headerlink" href="#beyond-the-candidates-machine-learning" title="Link to this heading"></a></h1>
+<p>EPRoducer explains a spectrum only as well as its candidate radicals allow.
+Because a radical that the candidate set lacks cannot appear in the fit (see
+<a class="reference internal" href="eproducer_method.html#epr-lincomb"><span class="std std-ref">Linear combination of candidates</span></a>), and every candidate costs a DFT optimization and a
+<span class="math notranslate nohighlight">\(g\)</span>-tensor calculation, the reconstruction of a spectrum depends on how
+well we anticipate its chemistry. We therefore propose a learning approach that
+derives the candidates from the spectrum itself and aims to explain any EPR
+spectrum.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The models of this page are not part of EPRoducer. They are under
+development, and this page describes the approach and how it connects to
+EPRoducer.</p>
+</div>
+<figure class="align-center" id="id12">
+<a class="reference internal image-reference" href="../_images/learning_radicals_scheme.png"><img alt="../_images/learning_radicals_scheme.png" src="../_images/learning_radicals_scheme.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Learning radicals from EPR spectra. Orange blocks are machine learning
+models, blue blocks require quantum-chemical calculations, green blocks
+show the outcome, and grey blocks hold data. SplitGval splits the measured
+spectrum into effective <span class="math notranslate nohighlight">\(g\)</span> tensors <span class="math notranslate nohighlight">\(\mathbf{g}_i\)</span>, one per
+radical species. For each <span class="math notranslate nohighlight">\(\mathbf{g}_i\)</span>, FlowEPRMol samples
+candidate radicals <span class="math notranslate nohighlight">\(G \sim p(G \mid \mathbf{g}_i)\)</span>, and GNN-values
+predicts the <span class="math notranslate nohighlight">\(g\)</span> tensor <span class="math notranslate nohighlight">\(\hat{\mathbf{g}}\)</span> of every candidate
+and keeps those with <span class="math notranslate nohighlight">\(\hat{\mathbf{g}} \approx \mathbf{g}_i\)</span>.
+EPRoducer computes the <span class="math notranslate nohighlight">\(g\)</span> tensors of the selected candidates with
+DFT and fits the measured spectrum with their simulated spectra, which
+yields the assigned radicals, their proportions <span class="math notranslate nohighlight">\(p_k\)</span> and the fitted
+spectrum. Both models learn from a dataset of radicals with DFT <span class="math notranslate nohighlight">\(g\)</span>
+tensors, and GNN-values also guides the training of FlowEPRMol (dashed
+arrows).</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The approach combines three machine learning models:</p>
+<ul class="simple">
+<li><p><strong>SplitGval</strong> splits the measured spectrum into a few effective <span class="math notranslate nohighlight">\(g\)</span>
+tensors <span class="math notranslate nohighlight">\(\mathbf{g}_i = (g_1, g_2, g_3)_i\)</span>, one for each radical
+species that contributes to it.</p></li>
+<li><p><strong>FlowEPRMol</strong> takes one of these <span class="math notranslate nohighlight">\(g\)</span> tensors and generates radicals
+that have it, i.e. it samples radical structures <span class="math notranslate nohighlight">\(G\)</span> from the
+conditional distribution <span class="math notranslate nohighlight">\(p(G \mid \mathbf{g}_i)\)</span>.</p></li>
+<li><p><strong>GNN-values</strong> takes a radical and predicts its <span class="math notranslate nohighlight">\(g\)</span> tensor
+<span class="math notranslate nohighlight">\(\hat{\mathbf{g}}\)</span> without a quantum-chemical calculation, which lets
+us discard the generated candidates whose <span class="math notranslate nohighlight">\(\hat{\mathbf{g}}\)</span> lies far
+from <span class="math notranslate nohighlight">\(\mathbf{g}_i\)</span>.</p></li>
+</ul>
+<p>The candidates that survive this screening enter EPRoducer, which computes
+their <span class="math notranslate nohighlight">\(g\)</span> tensors with DFT and fits the measured spectrum with them.</p>
+<section id="splitgval">
+<h2>SplitGval<a class="headerlink" href="#splitgval" title="Link to this heading"></a></h2>
+<p>SplitGval is the simplest part of the workflow, although it has not been built
+yet. A suitable design can follow a simplified version of the representation
+of Xiong <em>et al.</em>, who condition a generative model of molecules on
+one-dimensional NMR spectra <a class="reference internal" href="references.html#xiong2025" id="id1"><span>[Xiong2025]</span></a>. They interpolate each spectrum onto a
+fixed grid, normalize it to its highest peak, cut it into tokens with two
+one-dimensional convolutional layers, and process the tokens with a
+transformer encoder, whose attention relates separated peaks. For SplitGval,
+the grid can run over <span class="math notranslate nohighlight">\(g\)</span> instead of the magnetic field, so that spectra
+recorded at different microwave frequencies share one input format. The
+training spectra need no measurement or DFT data, because they can come from
+random combinations of parameters, random linear combinations and random
+noise, which reproduce experimental samples synthetically.</p>
+</section>
+<section id="gnn-values">
+<h2>GNN-values<a class="headerlink" href="#gnn-values" title="Link to this heading"></a></h2>
+<p>GNN-values is built on MACE, a message-passing neural network that learns
+atomic properties from the three-dimensional structure of a molecule
+<a class="reference internal" href="references.html#batatia2022" id="id2"><span>[Batatia2022]</span></a>. MACE represents a molecule as a graph in which every atom is a
+node connected to the atoms within a cutoff distance, and builds equivariant
+messages of high body order at a low cost, so that two or three layers already
+capture many-body correlations. Its readout uses only the invariant features.</p>
+<p>GNN-values keeps this architecture and changes only what the readout predicts.
+Instead of one site energy, every layer reads out three invariant numbers per
+atom. GNN-values sums them over the layers and averages them over all atoms of
+the radical, which yields three numbers <span class="math notranslate nohighlight">\((u_1, u_2, u_3)\)</span> per radical. A
+monotonic parametrization turns them into the principal values,</p>
+<div class="math notranslate nohighlight" id="equation-gnn-values-head">
+<span class="eqno">(1)<a class="headerlink" href="#equation-gnn-values-head" title="Link to this equation"></a></span>\[\hat{g}_3 = g_0 + s\,u_3 ,
+\qquad
+\hat{g}_2 = \hat{g}_3 + s_\Delta \ln\!\left(1 + e^{u_2}\right) ,
+\qquad
+\hat{g}_1 = \hat{g}_2 + s_\Delta \ln\!\left(1 + e^{u_1}\right) ,\]</div>
+<p>where three constants of the training set fix the scale: the shift
+<span class="math notranslate nohighlight">\(g_0 = 2.00198\)</span> (mean of the smallest principal value), the scale
+<span class="math notranslate nohighlight">\(s = 4.50\times10^{-3}\)</span> (standard deviation of all principal values),
+and <span class="math notranslate nohighlight">\(s_\Delta = 1.77\times10^{-3}\)</span> (mean gap between neighbouring
+principal values). Because the softplus function <span class="math notranslate nohighlight">\(\ln(1 + e^{u})\)</span> is
+always positive, the prediction satisfies <span class="math notranslate nohighlight">\(\hat{g}_1 \geq \hat{g}_2 \geq
+\hat{g}_3\)</span> by construction. The loss is the squared error of the three
+principal values in units of <span class="math notranslate nohighlight">\(s\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-gnn-values-loss">
+<span class="eqno">(2)<a class="headerlink" href="#equation-gnn-values-loss" title="Link to this equation"></a></span>\[\mathcal{L}_{\mathrm{GNN}} = \frac{1}{3} \sum_{k=1}^{3}
+\left( \frac{\hat{g}_k - g_k}{s} \right)^2 ,\]</div>
+<p>averaged over the radicals of a batch, where <span class="math notranslate nohighlight">\(g_k\)</span> are the DFT values.
+Without the scaling, the deviations of about <span class="math notranslate nohighlight">\(10^{-3}\)</span> would produce
+gradients too small for the optimizer to act on. Averaging over all atoms frees
+GNN-values from knowing which atom hosts the unpaired electron, a label that
+the radicals generated by FlowEPRMol do not carry.</p>
+<p>GNN-values is not trained from scratch. It starts from the foundation model
+MACE-OMOL-0 <a class="reference internal" href="references.html#batatia2024" id="id3"><span>[Batatia2024]</span></a>, trained on four million structures of OMol25
+<a class="reference internal" href="references.html#levine2026" id="id4"><span>[Levine2026]</span></a>, which also embeds the total charge and the spin multiplicity of
+the molecule. GNN-values inherits all its weights except those of the readout,
+and it is fine-tuned in two stages: first with a frozen backbone, so that the
+large gradients of the untrained readout cannot erase the pretrained features,
+and then with all parameters and a learning rate three orders of magnitude
+smaller.</p>
+</section>
+<section id="flow-matching-and-flowmol">
+<h2>Flow matching and FlowMol<a class="headerlink" href="#flow-matching-and-flowmol" title="Link to this heading"></a></h2>
+<p>Flow matching learns a time-dependent vector field that transports samples of
+a simple prior distribution <span class="math notranslate nohighlight">\(p_0\)</span> into samples of the data distribution
+<span class="math notranslate nohighlight">\(p_1\)</span> <a class="reference internal" href="references.html#lipman2023" id="id5"><span>[Lipman2023]</span></a>. Given a prior sample <span class="math notranslate nohighlight">\(\mathbf{x}_0\)</span> and a data
+sample <span class="math notranslate nohighlight">\(\mathbf{x}_1\)</span>, the linear interpolant <span class="math notranslate nohighlight">\(\mathbf{x}_t =
+(1-t)\,\mathbf{x}_0 + t\,\mathbf{x}_1\)</span> defines a straight path whose velocity a
+neural network <span class="math notranslate nohighlight">\(\mathbf{v}_\theta(\mathbf{x}_t, t)\)</span> learns by
+regression,</p>
+<div class="math notranslate nohighlight" id="equation-flow-matching">
+<span class="eqno">(3)<a class="headerlink" href="#equation-flow-matching" title="Link to this equation"></a></span>\[\mathcal{L}_{\mathrm{FM}} = \mathrm{E}_{t,\,\mathbf{x}_0,\,\mathbf{x}_1}
+\left\| \mathbf{v}_\theta(\mathbf{x}_t, t) - (\mathbf{x}_1 - \mathbf{x}_0)
+\right\|^2 .\]</div>
+<p>Generation then integrates <span class="math notranslate nohighlight">\(\mathrm{d}\mathbf{x}/\mathrm{d}t =
+\mathbf{v}_\theta(\mathbf{x}, t)\)</span> from a prior sample at <span class="math notranslate nohighlight">\(t = 0\)</span> to
+<span class="math notranslate nohighlight">\(t = 1\)</span>.</p>
+<p>FlowMol extends flow matching to molecules <span class="math notranslate nohighlight">\(G = (\mathbf{x}, a, c, e)\)</span>,
+which mix continuous atomic positions <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> with categorical atom
+types <span class="math notranslate nohighlight">\(a\)</span>, formal charges <span class="math notranslate nohighlight">\(c\)</span> and bond orders <span class="math notranslate nohighlight">\(e\)</span>
+<a class="reference internal" href="references.html#dunn2024a" id="id6"><span>[Dunn2024a]</span></a> <a class="reference internal" href="references.html#dunn2024b" id="id7"><span>[Dunn2024b]</span></a> <a class="reference internal" href="references.html#dunn2025" id="id8"><span>[Dunn2025]</span></a>. The positions follow the interpolant
+above, while the categorical variables follow discrete flow matching, in which
+a continuous-time Markov chain moves each variable out of a mask state
+<a class="reference internal" href="references.html#campbell2024" id="id9"><span>[Campbell2024]</span></a>. One network, built from geometric vector perceptrons
+<a class="reference internal" href="references.html#jing2021" id="id10"><span>[Jing2021]</span></a>, predicts the final molecule <span class="math notranslate nohighlight">\(\hat{G}_1\)</span> from the
+intermediate one <span class="math notranslate nohighlight">\(G_t\)</span>, and the total loss is the weighted sum of the
+losses of the four modalities,</p>
+<div class="math notranslate nohighlight" id="equation-flowmol-loss">
+<span class="eqno">(4)<a class="headerlink" href="#equation-flowmol-loss" title="Link to this equation"></a></span>\[\mathcal{L}_{\mathrm{FlowMol}} = \sum_{m \in \{\mathbf{x}, a, c, e\}}
+\lambda_m \mathcal{L}_m .\]</div>
+<p>A “no bond” category and fake atoms leave the size and the connectivity of the
+generated molecule open.</p>
+</section>
+<section id="floweprmol">
+<h2>FlowEPRMol<a class="headerlink" href="#floweprmol" title="Link to this heading"></a></h2>
+<p>FlowEPRMol turns FlowMol into a conditional generative model that samples
+radicals for prescribed <span class="math notranslate nohighlight">\(g\)</span> values <span class="math notranslate nohighlight">\(\mathbf{g} = (g_1, g_2, g_3)\)</span>,
+i.e. from <span class="math notranslate nohighlight">\(p(G \mid \mathbf{g})\)</span> rather than from <span class="math notranslate nohighlight">\(p(G)\)</span>. The
+<span class="math notranslate nohighlight">\(g\)</span> values enter the model in two ways:</p>
+<ul>
+<li><p><strong>As context.</strong> The three principal values enter every atom as constant
+scalars, each through its own linear layer, and join the embeddings of the
+atom type, the formal charge and the time. Unlike the other variables, they
+do not follow a flow. At sampling time, every atom receives the target
+<span class="math notranslate nohighlight">\(g\)</span> values.</p></li>
+<li><p><strong>As a target.</strong> Similar to the flexibility loss with which Viliuga <em>et al.</em>
+generate protein backbones with a prescribed flexibility <a class="reference internal" href="references.html#viliuga2025" id="id11"><span>[Viliuga2025]</span></a>,
+GNN-values predicts the <span class="math notranslate nohighlight">\(g\)</span> values of the final molecule that the
+network predicts from <span class="math notranslate nohighlight">\(G_t\)</span>, and an additional loss term compares
+them with the <span class="math notranslate nohighlight">\(g\)</span> values of the training radical,</p>
+<div class="math notranslate nohighlight" id="equation-flowepr-loss-g">
+<span class="eqno">(5)<a class="headerlink" href="#equation-flowepr-loss-g" title="Link to this equation"></a></span>\[\mathcal{L}_{\mathbf{g}} = \mathrm{E}_{t,\,G_0,\,(G_1,\mathbf{g})}
+\left[ \frac{1}{3} \left\| \frac{\hat{\mathbf{g}}\big(\hat{G}_1(G_t, t,
+\mathbf{g})\big) - \mathbf{g}}{s} \right\|^2 \right] ,
+\qquad
+\mathcal{L}_{\mathrm{FlowEPRMol}} = \mathcal{L}_{\mathrm{FlowMol}}
++ \lambda_{\mathbf{g}} \mathcal{L}_{\mathbf{g}} .\]</div>
+</li>
+</ul>
+<p>GNN-values stays frozen during this training, and it is made differentiable
+with respect to the atom types by replacing its one-hot encoding of the
+elements with the probabilities that FlowEPRMol predicts for them. GNN-values
+can also steer the sampling, by correcting the velocity of the positions with
+the gradient of the deviation from the target,</p>
+<div class="math notranslate nohighlight" id="equation-flowepr-guidance">
+<span class="eqno">(6)<a class="headerlink" href="#equation-flowepr-guidance" title="Link to this equation"></a></span>\[\mathbf{u}_{\mathrm{cond}}(G_t, t, \mathbf{g}) = \mathbf{u}_\theta(G_t, t,
+\mathbf{g}) - \gamma\, \nabla_{\mathbf{x}_t} \left\| \hat{\mathbf{g}}\big(
+\hat{G}_1(G_t, t, \mathbf{g})\big) - \mathbf{g} \right\|^2 ,\]</div>
+<p>and rank its results with the standardized distance</p>
+<div class="math notranslate nohighlight" id="equation-flowepr-score">
+<span class="eqno">(7)<a class="headerlink" href="#equation-flowepr-score" title="Link to this equation"></a></span>\[d(G) = \left\| \frac{\hat{\mathbf{g}}(G) - \mathbf{g}}{s} \right\| .\]</div>
+<p>Only the radicals with the smallest <span class="math notranslate nohighlight">\(d\)</span> proceed to the DFT calculations
+and the fit of EPRoducer.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="eproducer_method.html" class="btn btn-neutral float-left" title="Decomposing EPR spectra with EPRoducer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="references.html" class="btn btn-neutral float-right" title="References" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Daniel Sucerquia.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

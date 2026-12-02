@@ -108,12 +108,13 @@ Bugs fixed on 2026-10-21/22 (myutils still has them)
    spectra when `hamsymm` returns Dinfh but the unique axis is not z (e.g. g = [a b b], or any
    rotated axial g from ORCA): the unique g component vanishes. Both scripts now pass
    `Opt.GridSymmetry = 'Ci'; Opt.GridFrame = eye(3);` to pepper when hamsymm returns Dinfh.
+9. (2026-11-24) `g_valsetup.HFC_relevantA` raised IndexError when no H, O or N atom was found
+   around the radicals (empty float array used as index); the index arrays now use `dtype=int`
+   and it returns `{}`.
 
 Open issues (not fixed)
 -----------------------
 - `create_mol_png.tcl` line 4: `f { $argc < 2 }` should be `if` (same in myutils).
-- `g_valsetup.HFC_relevantA` raises IndexError when no H, O or N atom is found around the
-  radicals (empty float array used as index).
 - `doc/cli.rst` refers to `:ref:build-doc`, which was removed from `install.rst` in commit
   dcb6b15: the only warning of the doc build.
 - `best_fit.fit_theoretical` adds `self.shift` to a fieldrange that `fit_shifting` already
