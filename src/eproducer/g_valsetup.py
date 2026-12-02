@@ -11,11 +11,15 @@ import numpy as np
 import networkx as nx
 
 
+# elements whose nuclei are considered relevant for hyperfine calculations
+HFC_ELEMENTS = ['H', 'O', 'N', 'P']
+
 def HFC_relevantA(atoms, radicals, depth=2):
     """
-    Extract the H, O and N atoms in the neighborhood of the radicals up to
-    certain depth (neighbors of neighbors, moving only through heavy atoms).
-    It also includes the H atoms bonded to those O and N atoms.
+    Extract the H, O, N and P atoms (see HFC_ELEMENTS) in the neighborhood of
+    the radicals up to certain depth (neighbors of neighbors, moving only
+    through heavy atoms). It also includes the H atoms bonded to those O, N
+    and P atoms.
 
     Parameters
     ==========
@@ -29,9 +33,10 @@ def HFC_relevantA(atoms, radicals, depth=2):
 
     Return
     ======
-    (dict) {element: list of indexes} with the indexes of the H, O and N
+    (dict) {element: list of indexes} with the indexes of the H, O, N and P
     atoms grouped by element, e.g. {'H': [3, 4], 'O': [7]}. The indices start
-    with 1. It is empty if there are no H, O or N atoms around the radicals.
+    with 1. It is empty if there are no H, O, N or P atoms around the
+    radicals.
     """
     centers = np.array(radicals) - 1
     elements = np.array(atoms.get_chemical_symbols())
@@ -43,12 +48,7 @@ def HFC_relevantA(atoms, radicals, depth=2):
         for i in centers:
             neighbors = np.array(ana.all_bonds[0][i], dtype=int)
             e_neighbors = elements[neighbors]
-            hydrogens = e_neighbors == 'H'
-            oxygens = e_neighbors == 'O'
-            nitrogens = e_neighbors == 'N'
-            condition = np.logical_or(np.logical_or(hydrogens,
-                                                    oxygens),
-                                                    nitrogens)
+            condition = np.isin(e_neighbors, HFC_ELEMENTS)
             relevant.append(neighbors[condition])
             new_neighbors.append(neighbors[e_neighbors != 'H'])
         centers = [index for sublist in new_neighbors for index in sublist]
@@ -76,7 +76,7 @@ def HFC_relevantA(atoms, radicals, depth=2):
 # add2executable
 def iHFC_fromxyz(file, radicals, depth):
     """
-    Extract the H, O and N atoms in the neighborhood of the radicals up to
+    Extract the H, O, N and P atoms in the neighborhood of the radicals up to
     certain depth (see HFC_relevantA). Those atoms are the relevant ones for
     HyperFine Calculations (HFC). This function receives strings as inputs.
 
@@ -95,7 +95,7 @@ def iHFC_fromxyz(file, radicals, depth):
 
     Return
     ======
-    (dict) {element: list of indexes} with the indexes of the H, O and N
+    (dict) {element: list of indexes} with the indexes of the H, O, N and P
     atoms grouped by element. The indices start from 1.
     """
     atoms = read(file)

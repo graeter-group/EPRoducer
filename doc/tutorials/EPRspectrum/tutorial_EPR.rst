@@ -211,8 +211,8 @@ run
 
 The flag -f indicates which atoms should be included in the hyperfine
 calculation. If its argument starts with g,
-:func:`eproducer.g_valsetup.HFC_relevantA` is used to guess the H, O and N atoms
-around the possible radical locations. For example, :code:`'g1,4d2'` means:
+:func:`eproducer.g_valsetup.HFC_relevantA` is used to guess the H, O, N and P
+atoms around the possible radical locations. For example, :code:`'g1,4d2'` means:
 guess (:code:`g`) the relevant atoms around the atoms 1 and 4, up to two bonds
 away (:code:`d2`). The indices start from 1 and refer to the :code:`model.xyz`
 file of each candidate, so they can differ from the indices in the original

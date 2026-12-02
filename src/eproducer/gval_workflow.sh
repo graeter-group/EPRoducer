@@ -22,7 +22,7 @@ flags:
       unuseful when this flag is activated.
   -f  <hyperfine=''> indexes of atoms to be included in hyperfine corrections.
       If the argument of this flag starts with g, the guess util
-      'eproducer iHFC_fromxyz' is used to find the H, O, and N atoms around the
+      'eproducer iHFC_fromxyz' is used to find the H, O, N and P atoms around the
       indexes atoms with the indexes given in the arguments. If you use the
       guess util, be sure to add the depth of the neighborhood with the letter
       d. E.g. 'g4,5d3' finds the relevant atoms in the 3-depth-neigborhood of

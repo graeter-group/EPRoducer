@@ -71,7 +71,9 @@ EPRoducer computes the EPR parameters of every candidate with ORCA
    them only for selected nuclei. Starting from the atoms that may host the
    radical, it walks along the bonds up to a chosen number of connected
    neighbours and collects the atoms with relevant nuclear spin, i.e. the
-   hydrogens (:math:`I=1/2`) and nitrogens (:math:`I=1`) of organic molecules.
+   hydrogens (:math:`I=1/2`), nitrogens (:math:`I=1`) and phosphorus atoms
+   (:sup:`31`\ P, :math:`I=1/2`) of organic molecules, together with the
+   oxygens.
 #. **Enthalpies (optional).** A re-optimization and frequency calculation at
    the M06-2X/def2-TZVP level provides the enthalpies that the bond
    dissociation enthalpies (BDEs) require. BDEs can be used as an additional
@@ -88,9 +90,9 @@ EPRoducer computes the EPR parameters of every candidate with ORCA
       EPR-II by default).
     * :code:`-f`: atoms included in the hyperfine calculation. An argument
       that starts with :code:`g` guesses them with
-      :func:`eproducer.g_valsetup.HFC_relevantA`, which collects the H, O and N
-      atoms (and the H atoms bonded to O and N) within :code:`d` bonds of the
-      given atoms, e.g. :code:`'g1,4d2'`.
+      :func:`eproducer.g_valsetup.HFC_relevantA`, which collects the H, O, N
+      and P atoms (and the H atoms bonded to O, N and P) within :code:`d`
+      bonds of the given atoms, e.g. :code:`'g1,4d2'`.
     * :code:`-g`/:code:`-r`: guess the radical centre by comparison with the
       molecule before the hydrogen abstraction (see
       :func:`eproducer.g_valsetup.rad_loc`).
